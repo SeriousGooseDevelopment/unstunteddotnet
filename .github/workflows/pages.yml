@@ -1,0 +1,57 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp -R public/. _site/
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for path in Path("_site").rglob("*.html"):
+              source = path.read_text()
+              source, count = re.subn(
+                  r"<head(\s[^>]*)?>",
+                  lambda match: match.group(0) + '\n<base href="/unstunteddotnet/">',
+                  source,
+                  count=1,
+                  flags=re.IGNORECASE,
+              )
+              if count:
+                  path.write_text(source)
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
