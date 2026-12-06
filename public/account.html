@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Account · Unstunted</title>
+<meta name="description" content="Your Unstunted account — plan, usage, billing, and invoices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  .acct-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+  .pm{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2)}
+  .pm .cc{width:44px;height:30px;border-radius:6px;background:linear-gradient(135deg,#1a1f36,#2f3a63);display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;flex:none}
+  .acct-signout{align-items:flex-start;flex-wrap:wrap;gap:10px}
+  .acct-signout .pt{flex:1 1 170px;min-width:0}
+  .acct-signout button{flex:none;min-height:40px}
+  @media (max-width:1080px){.acct-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="account">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div class="canvas wide">
+      <main class="main">
+
+        <div class="page-head reveal r1">
+          <div><h1>Account</h1><p class="sub">Your plan and billing at a glance.</p></div>
+          <div class="actions"><a class="btn btn-outline btn-sm" href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14 2h-4l-.6 2.5a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2L10 22h4l.6-2.5a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>Account settings</a></div>
+        </div>
+
+        <div class="acct-grid reveal r2">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <section class="card card-pad" style="position:relative;overflow:hidden">
+              <div class="pro-top" style="margin-bottom:6px"><b style="color:var(--primary);font-size:16px" id="acPlanName">—</b><span class="badge badge-gray" id="acPlanBadge">—</span></div>
+              <p style="font-size:13px;color:var(--text-2)" id="acPlanMeta">Loading your plan…</p>
+
+              <div style="display:flex;gap:10px;margin-top:18px" id="acPlanActions"></div>
+            </section>
+
+            <section class="card card-pad">
+              <div class="card-head"><h2 style="font-size:15px">Billing</h2></div>
+              <p style="font-size:13.5px;color:var(--text-2);margin:0 0 14px" id="acBillingNote">Your invoices, payment method, and cancellation are managed securely in Stripe.</p>
+              <button class="btn btn-outline btn-sm" id="acPortalBtn" disabled>Open billing portal</button>
+            </section>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <section class="card card-pad" id="acTeamCard" style="display:none">
+              <div class="card-head"><h3 style="font-size:15px">Team subscription</h3></div>
+              <div id="acTeamBody"></div>
+            </section>
+            <section class="card card-pad">
+              <div class="card-head"><h3 style="font-size:15px">Account</h3></div>
+              <div class="pref"><div class="pt"><b id="acWho">Your account</b><small id="acEmail">—</small></div></div>
+              <div class="pref acct-signout"><div class="pt"><b>Session</b><small>End your session on this device.</small></div><button class="btn btn-outline btn-sm" id="acSignOut">Sign out</button></div>
+            </section>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+<script src="assets/js/team.js?v=1"></script>
+<script src="assets/js/shell.js?v=6"></script>
+<script>
+(function(){
+  'use strict';
+  var T=window.USFXTeam, D=document;
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  function row(ic,tint,name,val,pct){ return '<div class="usage-row"><div class="u-top"><span class="u-ic '+tint+'">'+ic+'</span><span class="u-name">'+name+'</span><span class="u-val">'+val+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'; }
+
+  function hydrate(me){
+    var lim=me.limits, u=me.usage, plan=me.plan;
+    D.getElementById('acPlanName').textContent=lim.label+(plan==='free'?'':' plan');
+    var badge=D.getElementById('acPlanBadge');
+    badge.textContent=plan==='free'?'Free':'Active';
+    badge.className='badge '+(plan==='free'?'badge-gray':'badge-green');
+
+
+    var actions=D.getElementById('acPlanActions');
+    if(plan==='free'){ actions.innerHTML='<a class="btn btn-primary btn-sm" href="pricing.html">Upgrade</a>'; }
+    else { actions.innerHTML='<a class="btn btn-outline btn-sm" href="pricing.html">Change plan</a><button class="btn btn-ghost btn-sm" id="acManage">Manage &amp; cancel</button>'; }
+
+    // Team subscription card
+    if(me.hasTeamAccess && me.activeTeam){
+      var t=me.activeTeam, planLbl=t.plan==='team_pro'?'Team Pro':t.plan==='enterprise'?'Enterprise':'Team Starter';
+      D.getElementById('acTeamCard').style.display='';
+      D.getElementById('acTeamBody').innerHTML='<p style="font-size:13.5px;color:var(--text-2);margin:0 0 4px"><b style="color:var(--text)">'+esc(t.name)+'</b> · '+planLbl+'</p>'+
+        '<p style="font-size:12.5px;color:var(--text-3);margin:0 0 14px">You are '+esc(me.teamRole||'a member')+' of this workspace.</p>'+
+        '<a class="btn btn-outline btn-sm" href="team.html">Manage team</a>';
+    }
+  }
+
+  function billingPortal(){
+    window.USFXAuth.authFetch('/api/billing/status',{method:'POST',body:{}}).then(function(r){return r.json();}).then(function(j){
+      if(j.url) location.href=j.url; else alert(j.error||'Billing portal unavailable.');
+    });
+  }
+
+  T.load().then(function(s){
+    if(!s.signedIn){ D.getElementById('acPlanMeta').textContent='Sign in to see your plan.'; D.getElementById('acPlanName').textContent='Not signed in'; return; }
+    if(s.user){ D.getElementById('acWho').textContent=s.user.displayName||s.user.email||'Your account'; D.getElementById('acEmail').textContent=s.user.email||''; }
+    if(s.me){
+      hydrate(s.me);
+      D.getElementById('acPlanMeta').textContent=s.me.plan==='free'?'You’re on the free plan.':'Billed via Stripe · manage anytime.';
+      var m=D.getElementById('acManage'); if(m) m.addEventListener('click',billingPortal);
+      var pb=D.getElementById('acPortalBtn'); if(s.me.plan!=='free'){ pb.disabled=false; pb.addEventListener('click',billingPortal); } else { pb.textContent='No active subscription'; }
+    }
+  });
+  D.getElementById('acSignOut').addEventListener('click',function(){ if(window.USFXAuth) window.USFXAuth.signOut().then(function(){ location.href='login.html'; }); });
+})();
+</script>
+</body>
+</html>

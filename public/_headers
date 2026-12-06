@@ -1,0 +1,16 @@
+# Every response revalidates against the edge (ETag 304s keep it fast).
+# This prevents mixed-version pages: deploys change file contents without
+# always changing ?v= strings, so cached assets must never outlive a deploy.
+/*
+  Cache-Control: no-cache, must-revalidate
+
+# Fonts never change — cache them properly.
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+# Service-worker kill switch must always be fetched fresh.
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-store, max-age=0, must-revalidate
+  Service-Worker-Allowed: /

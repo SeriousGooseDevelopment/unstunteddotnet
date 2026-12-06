@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Sign in · Unstunted</title>
+<meta name="description" content="Sign in to your Unstunted account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--app);padding:24px}
+  .auth-wrap{width:100%;max-width:384px}
+  .auth-brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:26px}
+  .auth-brand svg{width:30px;height:30px}
+  .auth-brand b{font-size:17px;font-weight:800;color:var(--text)}
+  .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:28px}
+  .auth-title{font-size:19px;font-weight:800;color:var(--text);margin-bottom:4px;text-align:center}
+  .auth-sub{font-size:13.5px;color:var(--text-3);text-align:center;margin-bottom:22px}
+  .field-foot{display:flex;justify-content:flex-end;margin-top:-8px;margin-bottom:14px}
+  .field-foot button{font-size:12.5px;color:var(--primary);font-weight:600;background:none;border:none;cursor:pointer;padding:0}
+  .auth-err{font-size:12.5px;color:var(--red);background:#fdecec;border-radius:9px;padding:9px 11px;margin-bottom:14px;display:none}
+  .auth-err.show{display:block}
+  .auth-ok{font-size:12.5px;color:#16a34a;background:#e9faf0;border-radius:9px;padding:9px 11px;margin-bottom:14px;display:none}
+  .auth-ok.show{display:block}
+  .divider{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:11.5px;color:var(--text-4);text-transform:uppercase;letter-spacing:.04em}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+  .btn-google{width:100%;height:42px;border-radius:var(--radius-sm);border:1px solid var(--border-2);background:var(--surface);
+    display:flex;align-items:center;justify-content:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--text-2);cursor:pointer;transition:background .13s,border-color .13s}
+  .btn-google:hover{background:var(--surface-2);border-color:var(--border-2)}
+  .btn-google svg{width:17px;height:17px}
+  .auth-switch{text-align:center;font-size:13px;color:var(--text-3);margin-top:20px}
+  .auth-switch button{color:var(--primary);font-weight:600;background:none;border:none;cursor:pointer;padding:0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="auth-wrap">
+  <a class="auth-brand" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none"><path d="M8 6v8.5a8 8 0 0 0 16 0V6" stroke="#2f6bff" stroke-width="5.6" stroke-linecap="round"/><path d="M8 6v3M24 6v3" stroke="#b9d0ff" stroke-width="5.6" stroke-linecap="round"/></svg>
+    <b>Unstunted</b>
+  </a>
+  <div class="auth-card">
+    <h1 class="auth-title" id="authTitle">Sign in</h1>
+    <p class="auth-sub" id="authSub">Use your Unstunted account to continue.</p>
+
+    <div class="auth-err" id="authErr"></div>
+    <div class="auth-ok" id="authOk"></div>
+
+    <form id="authForm">
+      <div class="field">
+        <label for="fEmail">Email</label>
+        <input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="fPass">Password</label>
+        <input id="fPass" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required>
+      </div>
+      <div class="field-foot"><button type="button" id="forgotBtn">Forgot password?</button></div>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Sign in</button>
+    </form>
+
+    <div class="divider">or</div>
+    <button class="btn-google" id="googleBtn" type="button">
+      <svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.6H24v9h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.1-3.8 6.6-9.4 6.6-16.5z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.6-3.9-12.4-9.1H4.3v5.7C7.9 41 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.1c-.5-1.3-.7-2.7-.7-4.1s.3-2.8.7-4.1v-5.7H4.3C2.8 17.2 2 20.5 2 24s.8 6.8 2.3 9.8l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C34.9 4.3 30 2 24 2 15.4 2 7.9 7 4.3 14.2l7.3 5.7c1.8-5.2 6.6-9.1 12.4-9.1z"/></svg>
+      Continue with Google
+    </button>
+
+    <p class="auth-switch" id="authSwitch">No account yet? <button type="button" id="switchBtn">Create one</button></p>
+  </div>
+</div>
+
+<script src="assets/js/auth.js?v=1"></script>
+<script>
+(function(){
+  'use strict';
+  var mode = 'signin'; // 'signin' | 'signup'
+  var form = document.getElementById('authForm');
+  var emailEl = document.getElementById('fEmail');
+  var passEl = document.getElementById('fPass');
+  var errEl = document.getElementById('authErr');
+  var okEl = document.getElementById('authOk');
+  var submitBtn = document.getElementById('submitBtn');
+  var titleEl = document.getElementById('authTitle');
+  var subEl = document.getElementById('authSub');
+  var switchBtn = document.getElementById('switchBtn');
+  var switchWrap = document.getElementById('authSwitch');
+  var googleBtn = document.getElementById('googleBtn');
+  var forgotBtn = document.getElementById('forgotBtn');
+
+  function nextURL(){
+    var p = new URLSearchParams(location.search).get('next');
+    return p ? decodeURIComponent(p) : 'index.html';
+  }
+  function showErr(msg){ errEl.textContent = msg; errEl.classList.add('show'); okEl.classList.remove('show'); }
+  function showOk(msg){ okEl.textContent = msg; okEl.classList.add('show'); errEl.classList.remove('show'); }
+  function clearMsgs(){ errEl.classList.remove('show'); okEl.classList.remove('show'); }
+  function friendlyError(e){
+    var code = e && e.code || '';
+    var map = {
+      'auth/invalid-email':'That email address looks invalid.',
+      'auth/user-not-found':'No account with that email.',
+      'auth/wrong-password':'Incorrect password.',
+      'auth/invalid-credential':'Incorrect email or password.',
+      'auth/email-already-in-use':'An account with that email already exists.',
+      'auth/weak-password':'Password should be at least 6 characters.',
+      'auth/too-many-requests':'Too many attempts. Try again in a moment.',
+      'auth/popup-closed-by-user':''
+    };
+    return map.hasOwnProperty(code) ? map[code] : (e && e.message) || 'Something went wrong. Please try again.';
+  }
+
+  function setMode(next){
+    mode = next; clearMsgs();
+    if(mode === 'signup'){
+      titleEl.textContent = 'Create your account';
+      subEl.textContent = 'One account, every Unstunted tool.';
+      submitBtn.textContent = 'Create account';
+      passEl.setAttribute('autocomplete','new-password');
+      switchWrap.innerHTML = 'Already have an account? <button type="button" id="switchBtn">Sign in</button>';
+    } else {
+      titleEl.textContent = 'Sign in';
+      subEl.textContent = 'Use your Unstunted account to continue.';
+      submitBtn.textContent = 'Sign in';
+      passEl.setAttribute('autocomplete','current-password');
+      switchWrap.innerHTML = 'No account yet? <button type="button" id="switchBtn">Create one</button>';
+    }
+    document.getElementById('switchBtn').addEventListener('click', function(){ setMode(mode==='signin'?'signup':'signin'); });
+  }
+  switchBtn.addEventListener('click', function(){ setMode(mode==='signin'?'signup':'signin'); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearMsgs();
+    var email = emailEl.value.trim(), pass = passEl.value;
+    if(!email || !pass) return;
+    submitBtn.disabled = true;
+    var prevText = submitBtn.textContent;
+    submitBtn.innerHTML = '<span class="spinner"></span>';
+    var action = mode === 'signup' ? window.USFXAuth.signUpEmail(email, pass) : window.USFXAuth.signInEmail(email, pass);
+    action.then(function(){ location.href = nextURL(); })
+      .catch(function(e){ showErr(friendlyError(e)); submitBtn.disabled = false; submitBtn.textContent = prevText; });
+  });
+
+  googleBtn.addEventListener('click', function(){
+    clearMsgs();
+    window.USFXAuth.signInGoogle().then(function(){ location.href = nextURL(); })
+      .catch(function(e){ var m = friendlyError(e); if(m) showErr(m); });
+  });
+
+  forgotBtn.addEventListener('click', function(){
+    clearMsgs();
+    var email = emailEl.value.trim();
+    if(!email){ showErr('Enter your email above first, then click "Forgot password?" again.'); emailEl.focus(); return; }
+    window.USFXAuth.sendPasswordReset(email)
+      .then(function(){ showOk('Password reset email sent to ' + email + '.'); })
+      .catch(function(e){ showErr(friendlyError(e)); });
+  });
+
+  // Already signed in? Skip straight past the login screen.
+  window.USFXAuth.ready.then(function(user){ if(user) location.replace(nextURL()); });
+})();
+</script>
+</body>
+</html>

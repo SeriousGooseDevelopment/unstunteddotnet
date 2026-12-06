@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Plugins · Unstunted</title>
+<meta name="description" content="Connect Unstunted to your editor — Premiere, DaVinci Resolve, Final Cut, and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  .plug-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .plug{border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;background:var(--surface);box-shadow:var(--shadow-xs);
+    transition:border-color .15s,box-shadow .15s,transform .12s}
+  .plug:hover{border-color:var(--border-2);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .plug-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .plug-lg{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 12px rgba(15,23,42,.12)}
+  .plug-lg svg{width:25px;height:25px}
+  .plug h3{font-size:15px}
+  .plug p{font-size:13px;color:var(--text-3);line-height:1.5;margin:0 0 14px;min-height:38px}
+  @media (max-width:1080px){.plug-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.plug-grid{grid-template-columns:1fr}}
+.integration-request{display:flex;align-items:center;gap:14px}.integration-label{flex:1;font-size:13.5px;color:var(--text-2)}
+</style>
+</head>
+<body data-page="plugins">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div class="canvas wide">
+      <main class="main">
+
+        <div class="page-head reveal r1">
+          <div><h1>Plugins</h1><p class="sub">Send sounds straight into your NLE — no more round-trips to the browser.</p></div>
+        </div>
+
+        <div class="plug-grid reveal r2">
+          <div class="plug"><div class="plug-top"><span class="plug-lg" style="background:linear-gradient(145deg,#6565d8,#292968)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 8h3m4 0h3M7 12h10M8 20h8m-4-4v4"/></svg></span><div><h3>Premiere Pro</h3><span class="badge badge-green"><span class="live"></span>Connected</span></div></div><p>Drag sounds onto your timeline and export with markers intact.</p><button class="btn btn-outline btn-block btn-sm">Manage</button></div>
+          <div class="plug"><div class="plug-top"><span class="plug-lg" style="background:linear-gradient(145deg,#263949,#121a25)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="8" r="3" stroke="#ffcf57"/><circle cx="16.5" cy="7" r="3" stroke="#79d2ff"/><circle cx="12" cy="16.5" r="3" stroke="#e88eff"/></svg></span><div><h3>DaVinci Resolve</h3><span class="badge badge-green"><span class="live"></span>Connected</span></div></div><p>Drop directly into the Fairlight page with clean waveforms.</p><button class="btn btn-outline btn-block btn-sm">Manage</button></div>
+          <div class="plug"><div class="plug-top"><span class="plug-lg" style="background:linear-gradient(145deg,#555d68,#20242b)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-2-4H5L3 7Zm0 0v13h18V7M8 3l2 4m4-4 2 4"/></svg></span><div><h3>Final Cut Pro</h3><span class="badge badge-gray">Not connected</span></div></div><p>Export FCPXML with audio roles and timed markers.</p><button class="btn btn-primary btn-block btn-sm">Connect</button></div>
+          <div class="plug"><div class="plug-top"><span class="plug-lg" style="background:linear-gradient(145deg,#2489df,#0b4e9a)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><div><h3>Frame.io</h3><span class="badge badge-gray">Not connected</span></div></div><p>Two-way sync of review comments and versions.</p><button class="btn btn-primary btn-block btn-sm">Connect</button></div>
+          <div class="plug"><div class="plug-top"><span class="plug-lg" style="background:linear-gradient(145deg,#7886ff,#454fca)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19M5 12h14"/></svg></span><div><h3>CapCut</h3><span class="badge badge-gray">Not connected</span></div></div><p>Push sound packs into your CapCut mobile projects.</p><button class="btn btn-primary btn-block btn-sm">Connect</button></div>
+          <div class="plug"><div class="plug-top"><span class="plug-lg" style="background:linear-gradient(145deg,#a34def,#4e1a8d)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8m-8 4h5m5 4-3-2-3 2"/></svg></span><div><h3>After Effects</h3><span class="badge badge-gray">Not connected</span></div></div><p>Bring SFX into motion comps with the extension panel.</p><button class="btn btn-primary btn-block btn-sm">Connect</button></div>
+        </div>
+
+        <section class="card card-pad reveal r3">
+          <div class="integration-request" style="padding-top:0;border-top:none">
+            <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <span class="integration-label" style="flex:1">Can't find your editor? Request an integration and we'll ping you when it ships.</span>
+            <button class="btn btn-soft btn-sm">Request integration</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>
+<script src="assets/js/shell.js?v=6"></script>
+</body>
+</html>

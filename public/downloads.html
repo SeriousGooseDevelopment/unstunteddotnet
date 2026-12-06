@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Downloads · Unstunted</title>
+<meta name="description" content="Your downloaded sounds and tracks with commercial license receipts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  .ft{font-size:11px;font-weight:700;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);padding:2px 7px;border-radius:6px}
+  @media(max-width:640px){
+    .downloads-table thead{display:none}
+    .downloads-table,.downloads-table tbody{display:block;width:100%}
+    .downloads-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--border)}
+    .downloads-table tbody td{display:block;min-width:0;padding:5px 0;border:0}
+    .downloads-table tbody td:first-child{grid-column:1/-1}
+    .downloads-table tbody td:nth-child(2){grid-column:1;align-self:center}
+    .downloads-table tbody td:nth-child(3){grid-column:2;grid-row:2;text-align:right;align-self:center}
+    .downloads-table tbody td:last-child{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding-top:9px}
+    .downloads-table .file-name{min-width:0}
+    .downloads-table .file-name b{min-width:0;white-space:normal;line-height:1.35}
+    .downloads-table .sfx-thumb{flex:none}
+    .downloads-table .btn{min-height:40px}
+  }
+</style>
+</head>
+<body data-page="downloads">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div class="canvas wide">
+      <main class="main">
+
+        <div class="page-head reveal r1">
+          <div><h1>Downloads</h1><p class="sub">Every export comes with a commercial license receipt you can hand to clients.</p></div>
+          <div class="actions"><button class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>Download all receipts</button></div>
+        </div>
+
+        <div class="stat-grid reveal r2" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card"><span class="st-ic tint-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0 4 4m-4-4-4 4"/><path d="M4 15v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><div class="st-val">318</div><div class="st-lbl">Total downloads</div></div>
+          <div class="stat-card"><span class="st-ic tint-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="m9 14 2 2 4-4"/></svg></span><div class="st-val">318</div><div class="st-lbl">License receipts</div></div>
+          <div class="stat-card"><span class="st-ic tint-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.9 5.3L19 9l-5.1 1.7L12 16l-1.9-5.3L5 9l5.1-1.7z"/></svg></span><div class="st-val">Unlimited</div><div class="st-lbl">On Creator Pro</div></div>
+        </div>
+
+        <section class="card card-pad reveal r3">
+          <div class="card-head"><h2 style="font-size:15px">Recent downloads</h2><label class="filter-search" style="max-width:240px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search downloads…"></label></div>
+          <table class="tbl downloads-table">
+            <thead><tr><th>Sound</th><th>Format</th><th>Date</th><th style="text-align:right">Actions</th></tr></thead>
+            <tbody>
+              <tr><td><span class="file-name" style="display:flex;align-items:center;gap:11px"><span class="sfx-thumb" style="background-image:linear-gradient(135deg,#6f7cf0,#3b2f8f)"></span><b>Cinematic Whoosh Rise 04</b></span></td><td><span class="ft">WAV</span></td><td>2h ago</td><td style="text-align:right"><button class="btn btn-ghost btn-sm">Receipt</button><button class="btn btn-outline btn-sm">Re-download</button></td></tr>
+              <tr><td><span class="file-name" style="display:flex;align-items:center;gap:11px"><span class="sfx-thumb" style="background-image:linear-gradient(135deg,#7b8cf5,#3730a3)"></span><b>Golden Hour — Cinematic Rise</b></span></td><td><span class="ft">MP3</span></td><td>Yesterday</td><td style="text-align:right"><button class="btn btn-ghost btn-sm">Receipt</button><button class="btn btn-outline btn-sm">Re-download</button></td></tr>
+              <tr><td><span class="file-name" style="display:flex;align-items:center;gap:11px"><span class="sfx-thumb" style="background-image:linear-gradient(135deg,#4bc5b6,#136b62)"></span><b>Rainy Street Ambience</b></span></td><td><span class="ft">WAV</span></td><td>3d ago</td><td style="text-align:right"><button class="btn btn-ghost btn-sm">Receipt</button><button class="btn btn-outline btn-sm">Re-download</button></td></tr>
+              <tr><td><span class="file-name" style="display:flex;align-items:center;gap:11px"><span class="sfx-thumb" style="background-image:linear-gradient(135deg,#f4a15b,#a3471a)"></span><b>Epic Impact Hit 02 (trimmed)</b></span></td><td><span class="ft">WAV</span></td><td>4d ago</td><td style="text-align:right"><button class="btn btn-ghost btn-sm">Receipt</button><button class="btn btn-outline btn-sm">Re-download</button></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>
+<script src="assets/js/shell.js?v=6"></script>
+</body>
+</html>

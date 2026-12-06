@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Music · Unstunted</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<meta name="description" content="7,600+ royalty-free, CC0-licensed music tracks — preview instantly and drop into any project.">
+<script>try{if(!localStorage.getItem('usfx_theme'))localStorage.setItem('usfx_theme','light');document.documentElement.classList.add('light');}catch(e){}</script>
+<link rel="preconnect" href="https://unstuntedsfx.net" crossorigin>
+<link rel="preconnect" href="https://cdn.unstuntedsfx.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/app.css?v=54">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="stylesheet" href="assets/css/sounds.css?v=55">
+<link rel="stylesheet" href="assets/css/music.css?v=54">
+<link rel="stylesheet" href="assets/css/library-shell.css?v=1">
+<style>
+  /* re-theme to the new site: brand blue + Inter, keep the exact library UI */
+  :root, html.light{
+    --primary:#2f6bff!important; --primary-2:#1f5bef!important; --primary-3:#1a4fd6!important;
+    --primary-soft:rgba(47,107,255,.12)!important; --primary-glow:rgba(47,107,255,.40)!important;
+  }
+  body{font-family:'Inter','DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+  /* light-theme the free-plan rail (hardcoded dark in app.css) */
+  html.light .plan-rail{background:rgba(255,255,255,.9)!important;color:var(--text-muted)!important;border-color:var(--border)!important;box-shadow:0 10px 26px -16px rgba(16,24,40,.22)!important}
+  html.light .plan-rail-main b{color:var(--text)!important}
+  html.light .plan-rail a{background:var(--panel)!important;color:var(--text)!important;border-color:var(--border-2)!important}
+  html.light .plan-rail a:hover{background:var(--primary-soft)!important;color:var(--primary)!important}
+</style>
+</head>
+<body data-page="music">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <main class="main sfx-lib">
+    <div class="main-inner">
+
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="libSearch" type="search" placeholder="Search by mood, genre, artist, or title…" aria-label="Search music">
+      </label>
+
+      <!-- ───────── LANDING ───────── -->
+      <div id="muLanding">
+        <div class="page-head">
+          <div><h1>Music</h1><p>7,600+ tracks — royalty-free, CC0 licensed.</p></div>
+          <span class="count-pill" id="muCount">7,600+ tracks</span>
+        </div>
+
+        <div class="mu-feat-cards">
+          <div class="mu-feat-card mu-feat-plain" data-mode="latest">
+            <div class="mu-feat-eyebrow">Latest tracks</div>
+            <div class="mu-feat-desc">Sort the catalog by what's <em>newly added.</em></div>
+            <button class="mu-feat-plain-btn" type="button" data-mode="latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>View latest</button>
+          </div>
+          <div class="mu-feat-card mu-feat-plain" data-mode="popular">
+            <div class="mu-feat-eyebrow">Popular tracks</div>
+            <div class="mu-feat-desc">Sort the catalog on <em>popularity.</em></div>
+            <button class="mu-feat-plain-btn" type="button" data-mode="popular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>View popular</button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-hd"><h2 class="sec-title">Top tracks</h2><span class="sec-link" data-mode="all">View all</span></div>
+          <div class="mu-top10" id="muTop10"><div class="mu-t10-skel"></div><div class="mu-t10-skel" style="opacity:.8"></div><div class="mu-t10-skel" style="opacity:.65"></div><div class="mu-t10-skel" style="opacity:.5"></div><div class="mu-t10-skel" style="opacity:.38"></div></div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-hd"><h2 class="sec-title">Genres</h2><span class="sec-link" data-mode="all">View all</span></div>
+          <div class="mu-genre-grid" id="muGenreGrid"></div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-hd"><h2 class="sec-title">Moods</h2></div>
+          <div class="mu-mood-grid" id="muMoodGrid"></div>
+        </div>
+      </div>
+
+      <!-- ───────── BROWSE ───────── -->
+      <div id="muBrowse" style="display:none">
+        <div class="browse-bar">
+          <div class="browse-bar-left">
+            <button class="back-btn" id="muBack"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7H2M6 3l-4 4 4 4"/></svg>Back</button>
+            <span class="browse-title" id="muTitle">All tracks</span>
+            <span class="browse-count" id="count"></span>
+          </div>
+          <select class="sort-sel" id="muSort" aria-label="Sort tracks">
+            <option value="default">Sort: Default</option>
+            <option value="name">Title A–Z</option>
+            <option value="name-z">Title Z–A</option>
+            <option value="artist">Artist A–Z</option>
+            <option value="shortest">Shortest first</option>
+            <option value="longest">Longest first</option>
+          </select>
+        </div>
+        <div class="tl-head"><span></span><div class="th">Track</div><div class="th">Waveform</div><div class="th">Time</div><span></span></div>
+        <div id="list"></div>
+        <div class="pager" id="pager"></div>
+      </div>
+
+    </div>
+    </main>
+  </div>
+</div>
+
+<!-- ━━━ SHARE MODAL ━━━ -->
+<div class="mo-ov" id="moShare" onclick="if(event.target===this)muCloseMo('moShare')">
+  <div class="mo-box">
+    <button class="mo-x" onclick="muCloseMo('moShare')" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+    <h3>Share track</h3>
+    <div class="mo-tname" id="shareN">—</div>
+    <div class="share-link-row"><div class="share-url" id="shareU"></div><button class="share-copy" id="shareCopyBtn" onclick="muCopyLink()">Copy</button></div>
+    <div class="share-socials">
+      <button class="share-soc" type="button" onclick="USFX.openUpgrade('download')">Add license receipt</button>
+      <button class="share-soc" type="button" onclick="USFX.openUpgrade('playlist')">Add to client bin</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/app.js?v=55"></script>
+<script src="assets/js/shell.js?v=6"></script>
+<script src="assets/js/smart-search.js?v=54"></script>
+<script src="assets/js/store.js?v=54"></script>
+<script src="assets/js/music.js?v=55"></script>
+</body>
+</html>

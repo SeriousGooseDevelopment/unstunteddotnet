@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Auto clips · Unstunted</title>
+<meta name="description" content="Turn long videos into ready-to-post shorts. AI finds the best moments, reframes, and captions them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  .drop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:40px 20px;
+    border:1.5px dashed var(--border-2);border-radius:var(--radius-lg);background:var(--surface-2);transition:border-color .15s,background .15s}
+  .drop:hover{border-color:var(--primary);background:var(--primary-tint)}
+  .drop .dz{width:56px;height:56px;border-radius:15px;background:#fff;color:var(--primary);display:grid;place-items:center;box-shadow:var(--shadow-sm);margin-bottom:6px}
+  .drop .dz svg{width:26px;height:26px}
+  .drop b{font-size:16px;color:var(--text)}
+  .drop p{font-size:13px;color:var(--text-3)}
+  .opt-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .opt{border:1px solid var(--border);border-radius:var(--radius);padding:14px 15px;background:var(--surface)}
+  .opt .ol{font-size:12px;color:var(--text-3);font-weight:600;margin-bottom:9px}
+  .opt .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .opt .seg button{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border-2);font-size:13px;font-weight:500;color:var(--text-2);transition:all .13s}
+  .opt .seg button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .clip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .clip{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-xs);
+    transition:box-shadow .15s var(--ease),transform .12s;cursor:pointer}
+  .clip:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .clip-thumb{position:relative;aspect-ratio:9/16;background:var(--surface-3)}
+  .clip-thumb img{width:100%;height:100%;object-fit:cover}
+  .clip-thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(15,23,42,.78);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px}
+  .clip-thumb .score{position:absolute;left:8px;top:8px}
+  .clip-body{padding:11px 12px 12px}
+  .clip-body b{font-size:13px;color:var(--text);display:block}
+  .clip-body .vir{display:flex;align-items:center;gap:7px;margin-top:8px}
+  .clip-body .vir .bar{flex:1}
+  .clip-body .vir small{font-size:11.5px;color:var(--text-3);font-weight:600}
+  @media (max-width:1080px){.clip-grid{grid-template-columns:repeat(2,1fr)}.opt-row{grid-template-columns:1fr}}
+  @media (max-width:640px){.clip-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body data-page="autoclips">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div class="canvas wide">
+      <main class="main">
+
+        <div class="page-head reveal r1">
+          <div><h1>Auto clips</h1><p class="sub">Drop a long video — AI finds the best moments, reframes them vertical, and captions them.</p></div>
+          <div class="actions"><button class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0 4 4m-4-4-4 4"/><path d="M4 15v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Import from URL</button></div>
+        </div>
+
+        <button class="drop reveal r2">
+          <span class="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0 4 4m-4-4-4 4"/><path d="M4 15v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <b>Drop a video or click to upload</b>
+          <p>MP4, MOV up to 4 GB · or paste a video URL</p>
+        </button>
+
+        <section class="reveal r3">
+          <div class="opt-row">
+            <div class="opt"><div class="ol">Aspect ratio</div><div class="seg"><button class="on">9:16</button><button>1:1</button><button>16:9</button></div></div>
+            <div class="opt"><div class="ol">Clip length</div><div class="seg"><button>&lt;15s</button><button class="on">15–30s</button><button>30–60s</button></div></div>
+            <div class="opt"><div class="ol">Number of clips</div><div class="seg"><button>3</button><button class="on">6</button><button>10</button></div></div>
+          </div>
+        </section>
+
+        <section class="card card-pad reveal r4">
+          <div class="card-head"><h2 style="font-size:16px">Generated clips <span class="badge badge-gray" style="margin-left:6px">from “Podcast Ep. 12”</span></h2><button class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0 4 4m-4-4-4 4"/><path d="M4 15v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Export all</button></div>
+          <div class="clip-grid">
+            <div class="clip"><div class="clip-thumb"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=360&q=80&auto=format&fit=crop" alt="" loading="lazy"><span class="score badge badge-green">92</span><span class="dur">0:24</span></div><div class="clip-body"><b>“The one habit that…”</b><div class="vir"><span class="bar"><i data-fill="92%" style="background-image:linear-gradient(90deg,#16a34a,#34d17e)"></i></span><small>92%</small></div></div></div>
+            <div class="clip"><div class="clip-thumb"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=360&q=80&auto=format&fit=crop" alt="" loading="lazy"><span class="score badge badge-green">88</span><span class="dur">0:19</span></div><div class="clip-body"><b>“Nobody tells you…”</b><div class="vir"><span class="bar"><i data-fill="88%" style="background-image:linear-gradient(90deg,#16a34a,#34d17e)"></i></span><small>88%</small></div></div></div>
+            <div class="clip"><div class="clip-thumb"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=360&q=80&auto=format&fit=crop" alt="" loading="lazy"><span class="score badge badge-amber">74</span><span class="dur">0:28</span></div><div class="clip-body"><b>“Here's the truth…”</b><div class="vir"><span class="bar"><i data-fill="74%" style="background-image:linear-gradient(90deg,#f97316,#fb9a4b)"></i></span><small>74%</small></div></div></div>
+            <div class="clip"><div class="clip-thumb"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=360&q=80&auto=format&fit=crop" alt="" loading="lazy"><span class="score badge badge-amber">69</span><span class="dur">0:22</span></div><div class="clip-body"><b>“My biggest mistake…”</b><div class="vir"><span class="bar"><i data-fill="69%" style="background-image:linear-gradient(90deg,#f97316,#fb9a4b)"></i></span><small>69%</small></div></div></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>
+<script src="assets/js/shell.js?v=6"></script>
+</body>
+</html>

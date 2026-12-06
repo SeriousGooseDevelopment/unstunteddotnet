@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Playlists · Unstunted</title>
+<meta name="description" content="Organize sound effects and music into reusable playlists for every project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/app.css?v=54">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  body{font-family:Inter,system-ui,-apple-system,sans-serif}
+  .workspace{height:100vh;min-height:0}
+  .canvas.wide{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    align-content:start;
+    width:100%;
+    max-width:none;
+  }
+  .main{padding-bottom:40px}
+  .playlist-shell{display:flex;flex-direction:column;gap:22px}
+  .playlist-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+  .playlist-head h1{margin:0;font-size:40px;letter-spacing:-.03em}
+  .playlist-head .sub{margin-top:8px;font-size:15px;color:var(--text-3)}
+  .playlist-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .btn-split{display:inline-flex;align-items:center;gap:10px;padding-right:12px}
+  .btn-split .caret{width:16px;height:16px}
+  .playlist-tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+  .playlist-search{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-xs)}
+  .playlist-search svg{width:18px;height:18px;color:var(--text-4);flex:none}
+  .playlist-search input{flex:1;min-width:0;border:none;outline:none;background:none;font:inherit;color:var(--text)}
+  .playlist-search input::placeholder{color:var(--text-4)}
+  .tool-btn,.tool-select{height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);display:inline-flex;align-items:center;gap:10px;font:inherit;color:var(--text-2);font-weight:600;box-shadow:var(--shadow-xs)}
+  .tool-btn svg,.tool-select svg{width:18px;height:18px}
+  .tool-select{appearance:none;padding-right:42px;min-width:162px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23727f96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
+  .playlist-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .playlist-chip{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-weight:600;font-size:13px;transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+  .playlist-chip.active{background:var(--primary-tint);border-color:#b9d0ff;color:var(--primary)}
+  .playlist-chip:hover{border-color:var(--border-2);color:var(--text)}
+  .playlist-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-xs);overflow:hidden}
+  .playlist-stats:empty{display:none}
+  .playlist-stat{display:flex;align-items:center;gap:16px;padding:18px 24px}
+  .playlist-stat + .playlist-stat{border-left:1px solid var(--border)}
+  .playlist-stat svg{width:24px;height:24px;color:var(--text-3);flex:none}
+  .playlist-stat b{display:block;font-size:31px;line-height:1;color:var(--text);letter-spacing:-.03em}
+  .playlist-stat span{display:block;margin-top:4px;font-size:13px;color:var(--text-3)}
+  .playlist-table{border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-xs);overflow:auto}
+  .playlist-table table{width:100%;border-collapse:collapse;min-width:1040px}
+  .playlist-table thead th{padding:18px 20px;text-align:left;font-size:13px;font-weight:700;color:var(--text-3);border-bottom:1px solid var(--border);white-space:nowrap}
+  .playlist-table tbody tr{cursor:pointer;transition:background .16s var(--ease)}
+  .playlist-table tbody tr:hover{background:#f6f8fd}
+  .playlist-table tbody tr.active{background:#edf3ff}
+  .playlist-table tbody td{padding:12px 20px;border-top:1px solid var(--border);vertical-align:middle}
+  .playlist-name{display:flex;align-items:center;gap:16px;min-width:320px}
+  .playlist-cover{width:72px;height:48px;border-radius:10px;overflow:hidden;flex:none;background:var(--surface-3)}
+  .playlist-cover img,.playlist-cover .pl-mosaic,.playlist-cover .pl-cover-grad,.playlist-cover .cimg{width:100%;height:100%}
+  .playlist-cover img{object-fit:cover;display:block}
+  .playlist-cover .pl-mosaic{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+  .playlist-cover .pl-mosaic img,.playlist-cover .pl-mosaic span{width:100%;height:100%;object-fit:cover;display:block;background:#e8edf7}
+  .playlist-cover .pl-cover-grad{display:grid;place-items:center;color:#fff;border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+  .playlist-cover .pl-cover-grad svg{width:22px;height:22px}
+  .playlist-copy{min-width:0}
+  .playlist-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--text)}
+  .playlist-title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .playlist-meta{margin-top:4px;font-size:13px;color:var(--text-3)}
+  .playlist-type{display:inline-flex;align-items:center;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700}
+  .type-mixed{background:#e7f0ff;color:#3c70e8}
+  .type-sfx{background:#e3f4e9;color:#2f7a4c}
+  .type-music{background:#efe9ff;color:#6b52d6}
+  .team-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--primary-tint,#eef3ff);color:var(--primary,#2f6bff);font-size:11px;font-weight:700;flex:none}
+  .owner-cell,.updated-cell{font-size:13px;color:var(--text-2)}
+  .updated-cell span{display:block;color:var(--text-4);margin-top:3px}
+  .avatar-stack{display:flex;align-items:center}
+  .avatar-stack img,.avatar-stack span{width:28px;height:28px;border-radius:999px;border:2px solid var(--surface);margin-left:-8px;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .avatar-stack > :first-child{margin-left:0}
+  .avatar-stack span{background:#eef2fb;color:var(--text-3)}
+  .icon-lite{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#9aa6bd}
+  .icon-lite.on{color:#f2b321}
+  .icon-lite svg{width:18px;height:18px}
+  .table-empty{padding:32px 24px;text-align:center;color:var(--text-3)}
+  .table-empty h3{font-size:18px;color:var(--text);margin-bottom:8px}
+  .table-empty p{margin:0 auto 18px;max-width:440px}
+  .playlist-panel{border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-xs);overflow:hidden}
+  .playlist-panel.hidden{display:none}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px;border-bottom:1px solid var(--border)}
+  .panel-summary{display:flex;align-items:flex-start;gap:18px;min-width:0}
+  .panel-cover{width:108px;height:108px;border-radius:16px;overflow:hidden;flex:none;background:var(--surface-3)}
+  .panel-cover img,.panel-cover .pl-mosaic,.panel-cover .pl-cover-grad,.panel-cover .cimg{width:100%;height:100%}
+  .panel-cover .pl-mosaic{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+  .panel-cover .pl-mosaic img,.panel-cover .pl-mosaic span{width:100%;height:100%;display:block;object-fit:cover;background:#e8edf7}
+  .panel-cover .pl-cover-grad{display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+  .panel-cover .pl-cover-grad svg{width:30px;height:30px}
+  .panel-copy{min-width:0}
+  .panel-copy h2{margin:2px 0 8px;font-size:28px;letter-spacing:-.03em}
+  .panel-copy p{margin:0;font-size:14px;color:var(--text-3)}
+  .panel-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .panel-kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .panel-kpis span{padding:7px 11px;border-radius:999px;background:#f5f7fc;color:var(--text-2);font-size:12px;font-weight:700}
+  .tracks-head{display:grid;grid-template-columns:64px minmax(280px,1fr) 110px 54px 54px;padding:14px 24px;font-size:12px;font-weight:700;color:var(--text-3)}
+  .tracks{display:flex;flex-direction:column}
+  .track-row{display:grid;grid-template-columns:64px minmax(280px,1fr) 110px 54px 54px;align-items:center;padding:12px 24px;border-top:1px solid var(--border);transition:background .16s var(--ease)}
+  .track-row:hover{background:#f8faff}
+  .track-row.playing{background:#edf3ff}
+  .track-num{font-size:13px;color:var(--text-4)}
+  .track-main{display:flex;align-items:center;gap:12px;min-width:0}
+  .track-play{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--border);background:#fff;color:var(--text-2)}
+  .track-play svg{width:16px;height:16px}
+  .track-row.playing .track-play{background:var(--primary);border-color:var(--primary);color:#fff}
+  .track-art{width:42px;height:42px;border-radius:10px;overflow:hidden;flex:none;background:var(--surface-3)}
+  .track-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .track-copy{min-width:0}
+  .track-copy b,.track-copy small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track-copy b{font-size:14px;color:var(--text)}
+  .track-copy small{margin-top:3px;font-size:12px;color:var(--text-3)}
+  .track-dur{font-size:13px;color:var(--text-2)}
+  .track-empty{padding:30px 24px;text-align:center}
+  .track-empty h3{font-size:18px;color:var(--text);margin-bottom:8px}
+  .track-empty p{margin:0 0 18px;color:var(--text-3)}
+  .playlist-banner{padding:12px 14px;border:1px solid rgba(47,107,255,.18);border-radius:14px;background:rgba(47,107,255,.06);color:var(--primary);font-size:13px;font-weight:600}
+  @media (max-width:1180px){
+    .playlist-tools{grid-template-columns:1fr 1fr}
+    .playlist-search{grid-column:1/-1}
+    .playlist-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .playlist-stat:nth-child(3){border-left:none;border-top:1px solid var(--border)}
+    .playlist-stat:nth-child(4){border-top:1px solid var(--border)}
+  }
+  @media (max-width:920px){
+    .playlist-head{flex-direction:column}
+    .playlist-actions{width:100%}
+    .panel-head{flex-direction:column}
+    .panel-actions{justify-content:flex-start}
+  }
+  @media (max-width:640px){
+    .playlist-tools{grid-template-columns:1fr}
+    .tool-btn,.tool-select{width:100%}
+    .playlist-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .playlist-stat + .playlist-stat{border-left:none;border-top:1px solid var(--border)}
+    .playlist-head h1{font-size:32px}
+    .tracks-head,.track-row{grid-template-columns:48px minmax(0,1fr) 72px 44px 44px;padding-left:16px;padding-right:16px}
+  }
+</style>
+</head>
+<body data-page="playlists">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div class="canvas wide">
+      <main class="main">
+        <section class="playlist-shell reveal r1">
+          <div class="playlist-head">
+            <div>
+              <h1>Playlists</h1>
+              <p class="sub">Organize sound effects and music into reusable collections.</p>
+            </div>
+            <div class="playlist-actions">
+              <button class="btn btn-primary btn-split" id="newPlaylistBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span>New playlist</span>
+                <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="playlist-tools">
+            <label class="playlist-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="playlistSearch" type="search" placeholder="Search playlists">
+            </label>
+            <a class="tool-btn" id="browseSoundsBtn" href="sounds.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-6 3.5 15 3-11 1.8 5H21"/></svg>
+              <span>Browse sounds</span>
+            </a>
+            <select class="tool-select" id="sortSelect" aria-label="Sort playlists">
+              <option value="updated">Last updated</option>
+              <option value="name">Name</option>
+              <option value="items">Items</option>
+            </select>
+          </div>
+
+          <div class="playlist-banner" id="playlistBanner" hidden></div>
+
+          <div class="playlist-filters" id="filterChips">
+            <button class="playlist-chip active" data-filter="all" type="button">All</button>
+            <button class="playlist-chip" data-filter="sound-effects" type="button">Sound Effects</button>
+            <button class="playlist-chip" data-filter="music" type="button">Music</button>
+            <button class="playlist-chip" data-filter="mixed" type="button">Mixed</button>
+            <button class="playlist-chip" data-filter="starred" type="button">Starred</button>
+          </div>
+
+          <div class="playlist-stats" id="playlistStats"></div>
+
+          <div class="playlist-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Items</th>
+                  <th>Duration</th>
+                  <th>Updated</th>
+                  <th>Members</th>
+                  <th style="width:56px"></th>
+                  <th style="width:56px"></th>
+                </tr>
+              </thead>
+              <tbody id="playlistRows"></tbody>
+            </table>
+          </div>
+
+          <section class="playlist-panel hidden" id="playlistPanel"></section>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+<script src="assets/js/app.js?v=55"></script>
+<script src="assets/js/shell.js?v=6"></script>
+<script src="assets/js/store.js?v=54"></script>
+<script src="assets/js/modal.js?v=54"></script>
+<script src="assets/js/auth.js?v=1"></script>
+<script src="assets/js/team.js?v=1"></script>
+<script src="assets/js/playlists.js?v=56"></script>
+</body>
+</html>

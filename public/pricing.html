@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Pricing · Unstunted</title>
+<meta name="description" content="Unstunted pricing — the sound library and downloads are free. Upgrade for unlimited HD/4K exports, commercial licensing, and team collaboration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;max-width:1080px;margin:26px auto 0}
+  .plan{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px 24px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .plan.featured{border-color:var(--primary);box-shadow:0 0 0 1.5px var(--primary),0 24px 48px -28px rgba(47,107,255,.4);position:relative}
+  .plan.featured::before{content:"Most popular";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:11px;font-weight:700;padding:4px 13px;border-radius:99px;white-space:nowrap}
+  .plan h3{font-size:19px;letter-spacing:-.01em}
+  .plan .desc{font-size:13.5px;color:var(--text-3);margin-top:5px;min-height:38px;line-height:1.4}
+  .plan .price{display:flex;align-items:baseline;gap:5px;margin:14px 0 4px}
+  .plan .price b{font-size:42px;letter-spacing:-.045em;color:var(--text);line-height:1}
+  .plan .price span{font-size:13.5px;color:var(--text-3)}
+  .plan .price.custom b{font-size:34px}
+  .seat-sel{width:100%;height:40px;border:1px solid var(--border-2);border-radius:10px;padding:0 12px;font:inherit;font-size:13.5px;font-weight:600;color:var(--text);background:var(--surface);margin:12px 0 4px;cursor:pointer;
+    appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a2b3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+  .seat-sel:focus{outline:none;border-color:var(--primary)}
+  .seat-total{font-size:12px;color:var(--text-3);margin:2px 0 12px;text-align:center;min-height:15px;font-variant-numeric:tabular-nums}
+  .plan .btn{margin-top:14px}
+  .plan ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:12px}
+  .plan li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--text-2);line-height:1.35}
+  .plan li svg{width:18px;height:18px;color:var(--green,#16a34a);flex:none;margin-top:1px}
+  .plan li.off{color:var(--text-4,#98a2b3)}
+  .plan li.off svg{color:var(--text-4,#98a2b3)}
+  .toggle-wrap{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border-2);border-radius:99px;padding:4px}
+  .toggle-wrap button{height:34px;padding:0 22px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--text-2);transition:background .14s,color .14s}
+  .toggle-wrap button.on{background:var(--primary);color:#fff}
+  .hidden{display:none}
+  /* single team-size selector (drives all team plan prices) */
+  #teamSeats{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+  #teamSeats.hidden{display:none}
+  #teamSeats label{font-size:13.5px;font-weight:600;color:var(--text-3)}
+  #teamSeats select{width:auto;min-width:132px;margin:0}
+  /* FAQ */
+  .faq-card{max-width:900px;margin:34px auto 0;width:100%;display:flex;gap:26px;align-items:flex-start}
+  .faq-ico{flex:none;width:74px;height:74px;border-radius:20px;background:var(--primary-tint,#eef3ff);color:var(--primary);display:grid;place-items:center}
+  .faq-ico svg{width:34px;height:34px}
+  .faq-body{flex:1;min-width:0}
+  .faq-body>h2{font-size:18px;margin:6px 0 6px}
+  .faq-q{border-top:1px solid var(--border)}
+  .faq-q:first-of-type{border-top:none}
+  .faq-q button{width:100%;display:flex;align-items:center;gap:12px;padding:16px 2px;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit}
+  .faq-q .qi{width:20px;height:20px;flex:none;color:var(--text-3)}
+  .faq-q .qt{flex:1;font-size:14px;font-weight:600;color:var(--text)}
+  .faq-q .qx{width:20px;height:20px;flex:none;color:var(--text-3);transition:transform .2s}
+  .faq-q.open .qx{transform:rotate(45deg)}
+  .faq-q .qa{max-height:0;overflow:hidden;transition:max-height .24s ease;font-size:13.5px;color:var(--text-3);line-height:1.55;padding-left:32px}
+  .faq-q.open .qa{max-height:200px;padding-bottom:16px}
+  @media (max-width:1080px){.plan-grid{grid-template-columns:1fr;max-width:460px}.faq-card{flex-direction:column;gap:14px}.faq-ico{width:56px;height:56px}}
+</style>
+</head>
+<body data-page="pricing">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div class="canvas wide">
+      <main class="main">
+
+        <div class="reveal r1" style="text-align:center;max-width:660px;margin:8px auto 0">
+          <h1 style="font-size:34px;letter-spacing:-.035em;font-weight:800">Pricing that scales with your editing</h1>
+          <p class="sub" id="subline" style="font-size:15px;margin-top:10px">The library and downloads are free. Upgrade for unlimited HD exports and commercial licensing.</p>
+          <div class="toggle-wrap" style="margin-top:20px"><button class="on" data-view="monthly">Monthly</button><button data-view="teams">Teams</button></div>
+          <div id="teamSeats" class="hidden"><label for="seatPicker">Team size</label><select id="seatPicker" class="seat-sel"></select></div>
+        </div>
+
+        <!-- ══════════════ INDIVIDUAL (MONTHLY) ══════════════ -->
+        <div class="plan-grid reveal r2" id="viewMonthly">
+          <div class="plan">
+            <h3>Free</h3>
+            <p class="desc">For trying Unstunted on a real edit.</p>
+            <div class="price"><b>$0</b><span>/ month</span></div>
+            <a class="btn btn-outline btn-block" href="index.html">Get started</a>
+            <ul>
+              <li>{{c}}Full 250K+ SFX &amp; music library — unlimited free downloads</li>
+              <li>{{c}}720p exports (with watermark)</li>
+              <li class="off">{{x}}Commercial license</li>
+            </ul>
+          </div>
+
+          <div class="plan featured">
+            <h3>Creator</h3>
+            <p class="desc">For creators shipping every week.</p>
+            <div class="price"><b>$19</b><span>/ month</span></div>
+            <a class="btn btn-primary btn-block co-btn" href="#upgrade" data-plan="creator">Upgrade to Creator</a>
+            <ul>
+              <li>{{c}}Everything in Free</li>
+              <li>{{c}}1080p exports · no watermark · unlimited</li>
+              <li>{{c}}Premiere &amp; DaVinci plugins</li>
+              <li>{{c}}Commercial license + receipts</li>
+            </ul>
+          </div>
+
+          <div class="plan">
+            <h3>Professional</h3>
+            <p class="desc">For power editors &amp; small studios.</p>
+            <div class="price"><b>$39</b><span>/ month</span></div>
+            <a class="btn btn-outline btn-block co-btn" href="#upgrade" data-plan="professional">Upgrade to Professional</a>
+            <ul>
+              <li>{{c}}Everything in Creator</li>
+              <li>{{c}}Up to 4K exports</li>
+              <li>{{c}}Auto-clips · brand kit · custom presets</li>
+              <li>{{c}}Priority processing &amp; support</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ══════════════ TEAMS ══════════════ -->
+        <div id="teams"></div>
+        <p class="reveal r2" style="text-align:center;max-width:60ch;margin:0 auto 22px;color:var(--text-3,#667085);font-size:14.5px">
+          Teams turn Unstunted into a shared post-production workspace — shared projects,
+          roles and guest reviewers, a review &amp; approval workflow, license/export history, an audit trail,
+          and one central invoice. Not a shared login: everyone keeps their own identity.</p>
+        <div class="plan-grid reveal r2 hidden" id="viewTeams">
+          <div class="plan">
+            <h3>Starter Team</h3>
+            <p class="desc">A shared workspace for small crews.</p>
+            <div class="price"><b>$18</b><span>/ seat / month</span></div>
+            <div class="seat-total" id="stTotal" style="margin-top:12px"></div>
+            <a class="btn btn-outline btn-block co-btn" href="#upgrade" data-plan="team_starter">Get started</a>
+            <ul>
+              <li>{{c}}Shared team workspace (up to 10 seats)</li>
+              <li>{{c}}Shared projects and review workflows</li>
+              <li>{{c}}Roles + free guest client reviewers</li>
+              <li>{{c}}Review &amp; approval workflow</li>
+              <li>{{c}}Commercial license + export receipts</li>
+              <li>{{c}}Central billing — one invoice</li>
+            </ul>
+          </div>
+
+          <div class="plan featured">
+            <h3>Professional</h3>
+            <p class="desc">For teams that need visibility &amp; control.</p>
+            <div class="price"><b>$32</b><span>/ seat / month</span></div>
+            <div class="seat-total" id="prTotal" style="margin-top:12px"></div>
+            <a class="btn btn-primary btn-block co-btn" href="#upgrade" data-plan="team_pro">Upgrade to Professional</a>
+            <ul>
+              <li>{{c}}Everything in Starter Team (up to 50 seats)</li>
+              <li>{{c}}Team analytics for managers</li>
+              <li>{{c}}Audit log &amp; advanced roles</li>
+              <li>{{c}}Shared brand kits</li>
+              <li>{{c}}Advanced roles and shared brand kits</li>
+              <li>{{c}}Up to 4K exports</li>
+            </ul>
+          </div>
+
+          <div class="plan">
+            <h3>Enterprise</h3>
+            <p class="desc">For large organizations with advanced needs.</p>
+            <div class="price custom"><b>Custom</b></div>
+            <div class="seat-total" style="margin-top:14px;font-weight:600;color:var(--text-2,#344054)">50+ seats · custom pricing</div>
+            <a class="btn btn-outline btn-block" href="mailto:sales@unstuntedsfx.net">Talk to sales</a>
+            <ul>
+              <li>{{c}}Everything in Professional</li>
+              <li>{{c}}SSO (SAML) &amp; admin controls</li>
+              <li>{{c}}Usage analytics &amp; audit logs</li>
+              <li>{{c}}Custom / broadcast licensing</li>
+              <li>{{c}}Self-hosted deployment option</li>
+              <li>{{c}}Dedicated onboarding &amp; priority support</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ══════════════ FAQ ══════════════ -->
+        <section class="faq-card reveal r3">
+          <div class="faq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div class="faq-body">
+            <h2>Frequently asked questions</h2>
+            <div id="faqMonthly">
+              <div class="faq-q"><button><svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .8-1 1.7M12 17h.01"/></svg><span class="qt">Are downloads really free?</span><svg class="qx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="qa">Yes. Browsing and downloading from the full 250K+ SFX &amp; music library is free on every plan, including Free. Paid plans add a commercial-use license + receipts and unlimited HD/4K exports.</div></div>
+              <div class="faq-q"><button><svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0 4 4m-4-4-4 4"/><path d="M4 15v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="qt">Is the audio cleared for commercial use?</span><svg class="qx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="qa">On Creator and above, every download comes with a commercial license receipt you can hand to clients. Free downloads are cleared for personal use.</div></div>
+              <div class="faq-q"><button><svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.5 20 18M8.6 16.5 20 6"/></svg><span class="qt">What is included with a paid plan?</span><svg class="qx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="qa">Creator and Professional plans add unlimited exports, commercial licensing, receipts, and priority support.</div></div>
+              <div class="faq-q"><button><svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM12 8v4l3 2"/></svg><span class="qt">Can I cancel anytime?</span><svg class="qx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="qa">Yes — cancel in one click. You keep your plan until the end of the billing period, and your subscription stays active through the end of the billing period.</div></div>
+            </div>
+            <div id="faqTeams" class="hidden">
+              <div class="faq-q"><button><svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="qt">Can I change the number of seats?</span><svg class="qx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="qa">Yes, add or remove seats at any time. Changes take effect immediately and your next invoice is prorated.</div></div>
+              <div class="faq-q"><button><svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="qt">How does billing work for teams?</span><svg class="qx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="qa">One centralized monthly invoice covers all seats on your plan. Guest reviewers who only comment and approve don't need a paid seat.</div></div>
+              <div class="faq-q"><button><svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="11" rx="2"/><path d="M6 19h12M9 16v3M15 16v3"/></svg><span class="qt">What happens if we go over our storage?</span><svg class="qx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="qa">We'll notify you before you hit the limit. Team storage pools across all seats, and you can add more storage anytime without changing plans.</div></div>
+              <div class="faq-q"><button><svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="qt">Do you support SSO and admin controls?</span><svg class="qx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="qa">SAML SSO, role-based permissions, usage analytics, and audit logs are available on Enterprise. Professional includes roles, shared brand kit, and client review.</div></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>
+<script src="assets/js/auth.js?v=1"></script>
+<script src="assets/js/shell.js?v=6"></script>
+<script>
+(function(){
+  // inject the check / cross icons (keeps the markup above readable)
+  var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>';
+  var CROSS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  document.querySelectorAll('.plan li').forEach(function(li){ li.innerHTML=li.innerHTML.replace('{{c}}',CHECK).replace('{{x}}',CROSS); });
+
+  var subMonthly='The library and downloads are free. Upgrade for unlimited HD exports and commercial licensing.';
+  var subTeams='Everything in the individual plans, plus shared projects, review workflow, brand kit, and centralized billing.';
+  var sub=document.getElementById('subline');
+  var vm=document.getElementById('viewMonthly'), vt=document.getElementById('viewTeams');
+  var fm=document.getElementById('faqMonthly'), ft=document.getElementById('faqTeams');
+  document.querySelectorAll('.toggle-wrap button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.toggle-wrap button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var teams=b.getAttribute('data-view')==='teams';
+      vm.classList.toggle('hidden',teams); vt.classList.toggle('hidden',!teams);
+      fm.classList.toggle('hidden',teams); ft.classList.toggle('hidden',!teams);
+      teamSeats.classList.toggle('hidden',!teams);
+      sub.textContent=teams?subTeams:subMonthly;
+    });
+  });
+  // Deep link: pricing.html#teams opens the Teams view (used by team-only locked screens).
+  if(location.hash==='#teams'){ var tb=document.querySelector('.toggle-wrap button[data-view="teams"]'); if(tb) tb.click(); }
+
+  // ONE seat selector drives every team plan's price
+  var SEATS=[2,3,5,10,15,25,50], DEFAULT_SEATS=5;
+  var PER_SEAT={ stTotal:18, prTotal:32 };   // per-seat price for each team plan's total line
+  var teamSeats=document.getElementById('teamSeats');
+  var picker=document.getElementById('seatPicker');
+  picker.innerHTML=SEATS.map(function(n){ return '<option value="'+n+'"'+(n===DEFAULT_SEATS?' selected':'')+'>'+n+' seats</option>'; }).join('');
+  function seatCount(){ return +picker.value||DEFAULT_SEATS; }
+  function updTotals(){
+    var seats=seatCount();
+    Object.keys(PER_SEAT).forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.textContent=seats+' seats · $'+(PER_SEAT[id]*seats).toLocaleString()+'/mo billed monthly';
+    });
+  }
+  picker.addEventListener('change',updTotals); updTotals();
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q button').forEach(function(btn){
+    btn.addEventListener('click',function(){ btn.parentNode.classList.toggle('open'); });
+  });
+
+  // ── Stripe checkout: upgrade buttons → /api/billing/checkout → Stripe ──
+  document.querySelectorAll('.co-btn[data-plan]').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var plan=btn.getAttribute('data-plan'), Auth=window.USFXAuth;
+      if(!Auth){ location.href='index.html'; return; }
+      var u=Auth.currentUser&&Auth.currentUser();
+      if(!u){ Auth.signInGoogle(); return; }
+      var seats=1;
+      if(plan.indexOf('team_')===0){ seats=seatCount(); }
+      var orig=btn.textContent; btn.textContent='Starting checkout…'; btn.style.pointerEvents='none';
+      function reset(){ btn.textContent=orig; btn.style.pointerEvents=''; }
+      Auth.authFetch('/api/billing/checkout',{method:'POST',body:{plan:plan,seats:seats}})
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if(j&&j.url) location.href=j.url; else { alert((j&&j.error)||'Checkout is not available yet.'); reset(); } })
+        .catch(function(){ alert('Could not start checkout — please try again.'); reset(); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Team · Unstunted</title>
+<meta name="description" content="Manage your team — invite editors and clients, assign roles, and control access to projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  .mem{display:flex;align-items:center;gap:11px}
+  .mem .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--primary-tint,#eef3ff);color:var(--primary,#2f6bff);font-weight:700;font-size:14px;overflow:hidden}
+  .mem .av img{width:100%;height:100%;object-fit:cover}
+  .mem b{font-size:13.5px;color:var(--text);display:block}
+  .mem small{font-size:12px;color:var(--text-3)}
+  .role-sel{height:30px;border:1px solid var(--border-2);border-radius:8px;font-size:12.5px;font-weight:600;color:var(--text-2);background:var(--surface);padding:0 8px}
+  .role-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--surface-2,#f3f5f9);color:var(--text-2)}
+  .role-badge.owner{background:var(--text);color:var(--surface)}
+  .kebab-btn{width:30px;height:30px;border-radius:8px;border:1px solid transparent;background:none;color:var(--text-3);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .kebab-btn:hover{background:var(--surface-2);color:var(--text-2)}
+  .team-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .ts-col{padding:0 22px}
+  .ts-col:first-child{padding-left:2px}
+  .ts-col+.ts-col{border-left:1px solid var(--border)}
+  .ts-lbl{font-size:12.5px;color:var(--text-3);display:block;margin-bottom:10px}
+  .ts-big{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text);display:flex;align-items:baseline;gap:8px}
+  .ts-pct{font-size:12.5px;font-weight:600;color:var(--text-3)}
+  .ts-note{font-size:12px;color:var(--text-3);display:block;margin-top:8px}
+  .ts-link{font-size:12.5px;font-weight:600;color:var(--primary);display:inline-block;margin-top:12px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+  .ts-link:hover{text-decoration:underline}
+  .ts-col .bar{margin-top:10px}
+  @media (max-width:860px){
+    .team-summary{grid-template-columns:1fr 1fr;row-gap:20px}
+    .ts-col:nth-child(3){border-left:0}
+    .ts-col:nth-child(2n+1){padding-left:2px}
+  }
+  .team-tabs{display:flex;gap:22px;border-bottom:1px solid var(--border);margin:16px 2px 16px}
+  .tt-tab{background:none;border:0;padding:0 0 11px;font-size:13.5px;font-weight:600;color:var(--text-3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tt-tab.active{color:var(--text);border-bottom-color:var(--text)}
+  .tt-tab:hover{color:var(--text-2)}
+  .role-def{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--border,#eef1f6)}
+  .role-def:first-child{border-top:0;padding-top:2px}
+  .role-def .rd-badge{flex:none;width:88px}
+  .role-def p{margin:0;font-size:13px;color:var(--text-2)}
+  .role-def b{display:block;font-size:13.5px;color:var(--text);margin-bottom:2px}
+  .col-joined{white-space:nowrap}
+  .modal-scrim{position:fixed;inset:0;background:rgba(15,23,42,.42);display:none;place-items:center;z-index:80;padding:20px}
+  .modal-scrim.show{display:grid}
+  .modal{width:100%;max-width:520px;background:var(--surface,#fff);border-radius:18px;padding:0;box-shadow:0 30px 80px rgba(15,23,42,.28);overflow:hidden;border:1px solid rgba(255,255,255,.75)}
+  .invite-top{position:relative;padding:24px 24px 18px;background:linear-gradient(135deg,#f8fbff,#eef5ff 55%,#f7fdfd);border-bottom:1px solid var(--border,#eef1f6)}
+  .invite-flow{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .invite-node{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff;color:var(--primary,#2f6bff);box-shadow:0 8px 22px -14px rgba(15,23,42,.5);border:1px solid rgba(47,107,255,.12)}
+  .invite-node svg{width:20px;height:20px}
+  .invite-line{height:2px;flex:1;background:linear-gradient(90deg,rgba(47,107,255,.2),rgba(34,195,230,.7),rgba(47,107,255,.2));position:relative;overflow:hidden;border-radius:99px}
+  .invite-line::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);animation:invitePulse 1.5s ease-in-out infinite}
+  @keyframes invitePulse{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  .modal-body{padding:22px 24px 24px}
+  .modal h3{font-size:17px;margin:0 0 4px}
+  .modal .fld{margin-top:14px}
+  .modal label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:6px}
+  .modal input,.modal select{width:100%;height:40px;border:1px solid var(--border-2);border-radius:10px;padding:0 12px;font-size:14px;background:var(--surface)}
+  .invite-result{display:none;margin-top:16px;border:1px solid #dbe7ff;background:#f7faff;border-radius:16px;padding:14px}
+  .invite-result.sent{border-color:#c7f0d9;background:linear-gradient(135deg,#f4fff8,#f8fbff)}
+  .invite-result.fallback{border-color:#fee4b8;background:linear-gradient(135deg,#fffbeb,#f8fbff)}
+  .invite-result.show{display:block;animation:riseIn .28s ease both}
+  .invite-result-head{display:flex;gap:11px;align-items:flex-start}
+  .invite-status{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:#eef4ff;color:#2f6bff}
+  .invite-result.sent .invite-status{background:#ecfdf3;color:#079455}
+  .invite-result.fallback .invite-status{background:#fffaeb;color:#b54708}
+  .invite-status svg{width:19px;height:19px}
+  @keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .invite-link{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .invite-link input{font-size:12.5px;color:var(--text-2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .muted{color:var(--text-3)}
+  .aud-row{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--border,#eef1f6);font-size:13px}
+  .aud-row:first-child{border-top:0}
+  .aud-row time{color:var(--text-4);font-size:12px;min-width:120px}
+  @media (max-width:860px){.col-active,.col-projects,.col-joined{display:none}}
+</style>
+</head>
+<body data-page="team">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div class="canvas wide">
+      <main class="main">
+        <div id="lockHost"></div>
+
+        <div id="teamApp" style="display:none">
+          <div class="page-head reveal r1">
+            <div><h1 id="tmName">Team</h1><p class="sub" id="tmSub">Invite editors and clients, assign roles, and control who sees what.</p></div>
+            <div class="actions">
+              <button class="btn btn-primary btn-sm" id="inviteBtn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Invite people</button>
+            </div>
+          </div>
+
+          <section class="card card-pad team-summary reveal r2">
+            <div class="ts-col">
+              <span class="ts-lbl">Team plan</span>
+              <div class="ts-big" id="tsPlanName">—</div>
+              <button class="btn btn-outline btn-sm" id="tsManageBtn" style="display:none">Manage plan <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg></button>
+            </div>
+            <div class="ts-col">
+              <span class="ts-lbl">Seats</span>
+              <div class="ts-big"><span id="stSeats">—</span> <span class="ts-pct" id="tsSeatPct"></span></div>
+              <div class="bar"><i id="tsSeatBar" style="width:0%"></i></div>
+              <span class="ts-note" id="tsSeatNote"></span>
+            </div>
+            <div class="ts-col">
+              <span class="ts-lbl">Projects</span>
+              <div class="ts-big" id="stProjects">—</div>
+              <a class="ts-link" href="projects.html">View all projects →</a>
+            </div>
+            <div class="ts-col">
+              <span class="ts-lbl">Pending invites</span>
+              <div class="ts-big" id="stPending">—</div>
+              <button type="button" class="ts-link" id="tsInviteLink">View invites →</button>
+            </div>
+          </section>
+
+          <div class="team-tabs reveal r3">
+            <button class="tt-tab active" type="button" data-tab="members">Members</button>
+            <button class="tt-tab" type="button" data-tab="roles">Roles</button>
+          </div>
+
+          <section class="card card-pad reveal r3" id="membersPane">
+            <div class="card-head" style="margin-bottom:10px">
+              <span id="tmPlanLbl" class="muted" style="font-size:13px"></span>
+              <label class="filter-search" style="max-width:220px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="memSearch" type="search" placeholder="Search members…"></label>
+            </div>
+            <table class="tbl">
+              <thead><tr><th>Member</th><th>Role</th><th class="col-projects">Status</th><th class="col-joined">Joined</th><th style="text-align:right">Actions</th></tr></thead>
+              <tbody id="memBody"><tr><td colspan="5" class="muted" style="padding:18px">Loading…</td></tr></tbody>
+            </table>
+          </section>
+
+          <section class="card card-pad reveal r3" id="rolesPane" style="display:none">
+            <div class="role-def"><span class="rd-badge"><span class="role-badge owner">Admin</span></span><p><b>Admin / Owner</b>Full access to team settings, billing, members, and every project.</p></div>
+            <div class="role-def"><span class="rd-badge"><span class="role-badge">Editor</span></span><p><b>Editor</b>Create and edit projects, organize work, and coordinate with the team.</p></div>
+            <div class="role-def"><span class="rd-badge"><span class="role-badge">Reviewer</span></span><p><b>Reviewer</b>Leave timecoded comments and approve or request changes on a project.</p></div>
+            <div class="role-def"><span class="rd-badge"><span class="role-badge">Client</span></span><p><b>Client guest</b>Review access only — see shared projects and leave feedback, nothing else.</p></div>
+            <div class="role-def"><span class="rd-badge"><span class="role-badge">Viewer</span></span><p><b>Viewer</b>Read-only access to shared projects and assets.</p></div>
+          </section>
+
+          <section class="card card-pad reveal r4" id="auditCard" style="display:none">
+            <div class="card-head"><h2 style="font-size:15px">Recent activity</h2><a href="analytics.html" class="btn btn-ghost btn-sm">Open analytics</a></div>
+            <div id="auditList"><p class="muted" style="font-size:13px">Loading…</p></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<div class="modal-scrim" id="inviteModal">
+  <div class="modal">
+    <div class="invite-top">
+      <div class="invite-flow">
+        <span class="invite-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14M5 16h14"/></svg></span>
+        <span class="invite-line"></span>
+        <span class="invite-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span>
+        <span class="invite-line"></span>
+        <span class="invite-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      </div>
+      <h3>Invite someone securely</h3>
+      <p class="muted" style="font-size:13px;margin:0">They join with their own Unstunted account. You stay the only team admin.</p>
+    </div>
+    <div class="modal-body">
+      <div class="fld"><label>Email address</label><input type="email" id="invEmail" placeholder="name@studio.co"></div>
+      <div class="fld"><label>Role</label>
+        <select id="invRole">
+          <option value="editor">Editor - project and asset work</option>
+          <option value="reviewer">Reviewer - comments and approvals</option>
+          <option value="client">Client guest - review access only</option>
+          <option value="viewer">Viewer - read-only</option>
+        </select>
+      </div>
+      <p id="invErr" style="color:var(--red,#dc2626);font-size:13px;margin:12px 0 0;display:none"></p>
+      <div class="invite-result" id="inviteResult">
+        <div class="invite-result-head">
+          <span class="invite-status" id="inviteStatus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span><b id="inviteResultTitle" style="font-size:13.5px;color:var(--text);display:block">Invitation email sent</b>
+          <p class="muted" id="inviteResultCopy" style="font-size:12.5px;margin:4px 0 0">They will get a secure link to create or sign into their own account and connect to your team.</p></span>
+        </div>
+        <div class="invite-link"><input id="inviteUrl" readonly><button class="btn btn-outline btn-sm" id="copyInvite" type="button">Copy</button></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-outline" id="invCancel">Close</button>
+        <button class="btn btn-outline" id="invMail" style="display:none">Open draft fallback</button>
+        <button class="btn btn-primary" id="invSend">Send invite</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/team.js?v=1"></script>
+<script src="assets/js/shell.js?v=6"></script>
+<script>
+(function(){
+  'use strict';
+  var T=window.USFXTeam, D=document;
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var ASSIGN=[['editor','Editor'],['reviewer','Reviewer'],['client','Client'],['viewer','Viewer']];
+  var state={team:null,isManager:false,role:null,lastInvite:null,statusFilter:null};
+
+  function fmtDate(ts){ if(!ts) return '—'; try{ return new Date(ts).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}); }catch(_){ return '—'; } }
+
+  function toast(m){ var t=D.createElement('div'); t.textContent=m; t.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.25)'; D.body.appendChild(t); setTimeout(function(){t.remove();},2200); }
+
+  function avatar(m){
+    var n=(m.name||m.email||'?').trim()[0]||'?';
+    if(m.picture) return '<span class="av"><img src="'+esc(m.picture)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\''+esc(n.toUpperCase())+'\'"></span>';
+    return '<span class="av">'+esc(n.toUpperCase())+'</span>';
+  }
+
+  function renderMembers(data){
+    if(data) state.allMembers=data.members||[];
+    var isMgr=state.isManager, myRole=state.role;
+    var q=(D.getElementById('memSearch').value||'').trim().toLowerCase();
+    var pool=state.allMembers||[];
+    if(state.statusFilter) pool=pool.filter(function(m){ return m.status===state.statusFilter; });
+    var rows=pool.filter(function(m){
+      return !q || (m.name||'').toLowerCase().indexOf(q)>=0 || (m.email||'').toLowerCase().indexOf(q)>=0;
+    }).map(function(m){
+      var roleCell;
+      if(isMgr && m.role!=='owner' && !m.isYou){
+        roleCell='<select class="role-sel" data-role="'+esc(m.id)+'">'+ASSIGN.map(function(r){return '<option value="'+r[0]+'"'+(m.role===r[0]?' selected':'')+'>'+r[1]+'</option>';}).join('')+'</select>';
+      } else {
+        var roleLabel=m.role==='owner'?'Admin':(m.role.charAt(0).toUpperCase()+m.role.slice(1));
+        roleCell='<span class="role-badge'+(m.role==='owner'?' owner':'')+'">'+esc(roleLabel)+'</span>';
+      }
+      var statusBadge=m.status==='invited'?'<span class="badge badge-gray">Invited</span>':'<span class="badge badge-green">Active</span>';
+      var joined=m.status==='active'?fmtDate(m.acceptedAt||m.createdAt):'—';
+      var actions='—';
+      if(isMgr && m.role!=='owner' && !m.isYou){
+        actions='<button class="kebab-btn" data-remove="'+esc(m.id)+'" title="Remove" aria-label="Remove member"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>';
+      }
+      return '<tr>'+
+        '<td><span class="mem">'+avatar(m)+'<span><b>'+esc(m.name)+(m.isYou?' <small style="color:var(--primary)">(you)</small>':'')+'</b><small>'+esc(m.email)+'</small></span></span></td>'+
+        '<td>'+roleCell+'</td>'+
+        '<td class="col-projects">'+statusBadge+'</td>'+
+        '<td class="col-joined">'+joined+'</td>'+
+        '<td style="text-align:right">'+actions+'</td></tr>';
+    }).join('');
+    var emptyIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 5.2a3.4 3.4 0 0 1 0 6.4M18.5 20a6.5 6.5 0 0 0-3-5.5"/></svg>';
+    var emptyHtml=pool.length
+      ? '<div class="empty-row"><span class="ei">'+emptyIc+'</span><b>No members match your search</b></div>'
+      : '<div class="empty-row"><span class="ei">'+emptyIc+'</span><b>No members yet<small>Invite editors and clients to start collaborating.</small></b></div>';
+    D.getElementById('memBody').innerHTML=rows||'<tr><td colspan="5">'+emptyHtml+'</td></tr>';
+
+    if(isMgr){
+      D.querySelectorAll('[data-role]').forEach(function(sel){
+        sel.addEventListener('change',function(){
+          T.teamFetch('/api/teams/members/'+sel.dataset.role,{method:'PATCH',body:{role:sel.value}})
+            .then(function(r){return r.json();}).then(function(j){ if(j.ok) toast('Role updated'); else toast(j.message||'Could not update'); });
+        });
+      });
+      D.querySelectorAll('[data-remove]').forEach(function(b){
+        b.addEventListener('click',function(){
+          if(!confirm('Remove this member? Their team projects and assets stay with the team.')) return;
+          T.teamFetch('/api/teams/members/'+b.dataset.remove,{method:'DELETE'})
+            .then(function(r){return r.json();}).then(function(j){ if(j.ok){ toast('Member removed'); load(); } else toast(j.message||'Could not remove'); });
+        });
+      });
+    }
+  }
+
+  function loadAudit(){
+    var card=D.getElementById('auditCard');
+    if(!state.isManager || !(T.entitlements()&&T.entitlements().auditLog)){ card.style.display='none'; return; }
+    card.style.display='';
+    T.teamFetch('/api/team/audit?limit=12').then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.events||!j.events.length){ D.getElementById('auditList').innerHTML='<div class="empty-sm"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b>No activity yet</b><p>Member and project changes will show up here.</p></div>'; return; }
+      D.getElementById('auditList').innerHTML=j.events.map(function(e){
+        var when=new Date(e.createdAt).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+        var label=e.action.replace(/[._]/g,' ');
+        var meta=e.metadata&&(e.metadata.name||e.metadata.email||e.metadata.title)||'';
+        return '<div class="aud-row"><time>'+esc(when)+'</time><span><b>'+esc(label)+'</b>'+(meta?' — '+esc(meta):'')+'</span></div>';
+      }).join('');
+    });
+  }
+
+  function load(){
+    T.teamFetch('/api/teams/current').then(function(r){return r.json();}).then(function(j){
+      if(j.error){ toast(j.message||'Could not load team'); return; }
+      state.team=j.team; state.isManager=j.role==='owner'; state.role=j.role;
+      var planLabel=j.team.plan==='team_pro'?'Team Pro':j.team.plan==='enterprise'?'Enterprise':'Team Starter';
+      D.getElementById('tmName').textContent=j.team.name;
+      D.getElementById('tmPlanLbl').textContent='You are '+(j.role==='owner'?'the team admin':j.role);
+      D.getElementById('tsPlanName').textContent=planLabel;
+      D.getElementById('tsManageBtn').style.display=state.isManager?'':'none';
+      D.getElementById('stSeats').textContent=j.seatsUsed+(j.seatLimit>=0?' / '+j.seatLimit:'');
+      var pending=(j.members||[]).filter(function(m){return m.status==='invited';}).length;
+      D.getElementById('stPending').textContent=pending;
+      D.getElementById('stProjects').textContent=j.projects.count;
+      if(j.seatLimit>0){
+        var pct=Math.max(0,Math.min(100,Math.round(j.seatsUsed/j.seatLimit*100)));
+        D.getElementById('tsSeatBar').style.width=pct+'%';
+        D.getElementById('tsSeatPct').textContent=pct+'%';
+        var left=j.seatLimit-j.seatsUsed;
+        D.getElementById('tsSeatNote').textContent=left>0?(left+' seat'+(left===1?'':'s')+' available'):'All seats in use';
+      } else {
+        D.getElementById('tsSeatBar').style.width='0%';
+        D.getElementById('tsSeatPct').textContent='';
+        D.getElementById('tsSeatNote').textContent='Unlimited seats';
+      }
+      D.getElementById('inviteBtn').style.display=state.isManager?'':'none';
+      renderMembers(j);
+      loadAudit();
+    });
+  }
+
+  // Invite modal
+  var modal=D.getElementById('inviteModal');
+  function openModal(){
+    D.getElementById('invErr').style.display='none';
+    D.getElementById('invEmail').value='';
+    D.getElementById('inviteResult').classList.remove('show');
+    D.getElementById('inviteResult').classList.remove('sent');
+    D.getElementById('inviteResult').classList.remove('fallback');
+    D.getElementById('invMail').style.display='none';
+    D.getElementById('invSend').disabled=false;
+    D.getElementById('invSend').textContent='Send invite';
+    state.lastInvite=null;
+    modal.classList.add('show');
+    D.getElementById('invEmail').focus();
+  }
+  function closeModal(){ modal.classList.remove('show'); }
+  D.getElementById('memSearch').addEventListener('input',function(){ renderMembers(null); });
+  D.getElementById('inviteBtn').addEventListener('click',openModal);
+
+  D.querySelectorAll('.tt-tab').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      D.querySelectorAll('.tt-tab').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      var showRoles=tab.dataset.tab==='roles';
+      D.getElementById('membersPane').style.display=showRoles?'none':'';
+      D.getElementById('rolesPane').style.display=showRoles?'':'none';
+    });
+  });
+
+  D.getElementById('tsInviteLink').addEventListener('click',function(){
+    state.statusFilter=state.statusFilter==='invited'?null:'invited';
+    this.textContent=state.statusFilter?'Show all members →':'View invites →';
+    renderMembers(null);
+    D.getElementById('membersPane').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  D.getElementById('tsManageBtn').addEventListener('click',function(){
+    if(!window.USFXAuth) return;
+    window.USFXAuth.authFetch('/api/billing/status',{method:'POST',body:{}}).then(function(r){return r.json();}).then(function(j){
+      if(j.url) location.href=j.url; else toast(j.error||'Billing portal unavailable.');
+    });
+  });
+  D.getElementById('invCancel').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+  D.getElementById('copyInvite').addEventListener('click',function(){
+    var url=D.getElementById('inviteUrl').value;
+    if(!url) return;
+    navigator.clipboard.writeText(url).then(function(){ toast('Invite link copied'); }, function(){ toast(url); });
+  });
+  D.getElementById('invMail').addEventListener('click',function(){
+    if(!state.lastInvite) return;
+    var subject='Join '+state.lastInvite.teamName+' on Unstunted';
+    var body='You have been invited to '+state.lastInvite.teamName+' on Unstunted.%0D%0A%0D%0AOpen this secure invitation link to create your account or sign in:%0D%0A'+encodeURIComponent(state.lastInvite.inviteUrl);
+    location.href='mailto:'+encodeURIComponent(state.lastInvite.email)+'?subject='+encodeURIComponent(subject)+'&body='+body;
+  });
+  D.getElementById('invSend').addEventListener('click',function(){
+    var email=D.getElementById('invEmail').value.trim(), role=D.getElementById('invRole').value, err=D.getElementById('invErr');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent='Enter a valid email address.'; err.style.display='block'; return; }
+    var send=D.getElementById('invSend'); send.disabled=true; send.textContent='Sending...';
+    T.teamFetch('/api/teams/invite',{method:'POST',body:{email:email,role:role}}).then(function(r){return r.json();}).then(function(j){
+      send.disabled=false; send.textContent='Send invite';
+      if(j.ok){
+        state.lastInvite=j;
+        var sent=!!j.emailSent, result=D.getElementById('inviteResult');
+        D.getElementById('inviteUrl').value=j.inviteUrl;
+        result.classList.toggle('sent',sent);
+        result.classList.toggle('fallback',!sent);
+        result.classList.add('show');
+        D.getElementById('inviteResultTitle').textContent=sent?'Invitation email sent':'Secure invite link ready';
+        D.getElementById('inviteResultCopy').textContent=sent
+          ? 'They will get a secure link to create or sign into their own account and connect to your team.'
+          : (j.emailError||'Email could not be sent yet. Copy this secure link and send it to the invited email.');
+        D.getElementById('invMail').style.display=sent?'none':'';
+        toast(sent?'Invite email sent to '+email:'Invite link ready to copy');
+        load();
+      } else { err.textContent=j.message||'Could not create invite.'; err.style.display='block'; }
+    }).catch(function(){
+      send.disabled=false; send.textContent='Send invite';
+      err.textContent='Could not create invite.'; err.style.display='block';
+    });
+  });
+
+  T.guard('#lockHost',{locked:{title:'Team workspace',body:'Invite editors and clients, organize projects, run review &amp; approval, and see team analytics — all on a Team plan.'}}).then(function(g){
+    if(!g.ok) return;
+    D.getElementById('teamApp').style.display='';
+    load();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Sound Effects · Unstunted</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<meta name="description" content="Browse the full Unstunted sound effects library — hundreds of thousands of royalty-free SFX, previewable instantly.">
+<script>try{if(!localStorage.getItem('usfx_theme'))localStorage.setItem('usfx_theme','light');document.documentElement.classList.add('light');}catch(e){}</script>
+<link rel="preconnect" href="https://unstuntedsfx.net" crossorigin>
+<link rel="preconnect" href="https://cdn.unstuntedsfx.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/app.css?v=54">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="stylesheet" href="assets/css/sounds.css?v=55">
+<link rel="stylesheet" href="assets/css/library-shell.css?v=1">
+<style>
+  /* re-theme to the new site: brand blue + Inter, keep the exact library UI */
+  :root, html.light{
+    --primary:#2f6bff!important; --primary-2:#1f5bef!important; --primary-3:#1a4fd6!important;
+    --primary-soft:rgba(47,107,255,.12)!important; --primary-glow:rgba(47,107,255,.40)!important;
+  }
+  body{font-family:'Inter','DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+  /* light-theme the free-plan rail (hardcoded dark in app.css) */
+  html.light .plan-rail{background:rgba(255,255,255,.9)!important;color:var(--text-muted)!important;border-color:var(--border)!important;box-shadow:0 10px 26px -16px rgba(16,24,40,.22)!important}
+  html.light .plan-rail-main b{color:var(--text)!important}
+  html.light .plan-rail a{background:var(--panel)!important;color:var(--text)!important;border-color:var(--border-2)!important}
+  html.light .plan-rail a:hover{background:var(--primary-soft)!important;color:var(--primary)!important}
+  .sfx-lib .main-inner>.search{margin-right:0}
+</style>
+</head>
+<body data-page="sounds">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <main class="main sfx-lib">
+    <div class="main-inner">
+
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="libSearch" type="search" placeholder="Try: glass breaking, rain, horror sting, explosion…" aria-label="Search sound effects">
+        <button class="mic" type="button" title="Hum to search" onclick="HUM.open()" aria-label="Hum to search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+        </button>
+      </label>
+
+      <!-- ───────── LANDING ───────── -->
+      <div id="sfxLanding">
+        <div class="sfx-top">
+          <button class="hero-banner" type="button" onclick="filterCat('Impacts & Destruction')" aria-label="Explore the Cinematic Sound Design featured collection">
+            <img class="hero-img" src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1400&q=80&auto=format&fit=crop" alt="Cinematic microphone — featured collection" loading="eager" decoding="async">
+            <div class="hero-card">
+              <div class="hero-card-eyebrow">Featured Collection</div>
+              <div class="hero-card-title">Cinematic<br>Sound Design</div>
+              <div class="hero-card-cta">Explore library
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+              </div>
+            </div>
+          </button>
+          <div class="mu-feat-ai" onclick="HUM.open()">
+            <div class="mu-feat-mic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+            </div>
+            <div class="mu-feat-inner">
+              <div class="mu-feat-eyebrow">AI Sound Search <span class="mu-feat-badge">Beta</span></div>
+              <div class="mu-feat-title">Hum it.<br><em>We'll find it.</em></div>
+              <div class="mu-feat-desc">Hum, whistle, or describe any sound — AI finds it instantly.</div>
+              <button class="mu-feat-ai-btn" type="button" onclick="event.stopPropagation();HUM.open()">
+                <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+                Start humming
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-hd">
+            <div><h2 class="sec-title">Featured sound effects</h2><p class="sec-sub">Hand-picked essentials</p></div>
+            <button class="sec-link" type="button" onclick="browseAll()">Browse all</button>
+          </div>
+          <div id="featured" class="trending-list">
+            <div class="tr-skel"></div><div class="tr-skel" style="opacity:.7"></div><div class="tr-skel" style="opacity:.5"></div><div class="tr-skel" style="opacity:.35"></div><div class="tr-skel" style="opacity:.2"></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-hd"><h2 class="sec-title">Categories</h2><button class="sec-link" type="button" onclick="browseAll()">View all</button></div>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
+      </div>
+
+      <!-- ───────── BROWSE RESULTS ───────── -->
+      <div id="sfxBrowse" style="display:none">
+        <div class="browse-bar">
+          <div class="browse-bar-left">
+            <button class="back-btn" onclick="showLanding()">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7H2M6 3l-4 4 4 4"/></svg>
+              Back
+            </button>
+            <span class="browse-title" id="browseTitle">All Sound Effects</span>
+            <span class="browse-count" id="count"></span>
+          </div>
+          <select class="sort-sel" id="sortSel" aria-label="Sort sounds">
+            <option value="default">Sort: Default</option>
+            <option value="name">Name A–Z</option>
+            <option value="name-z">Name Z–A</option>
+            <option value="cat">Category A–Z</option>
+            <option value="shortest">Shortest first</option>
+            <option value="longest">Longest first</option>
+          </select>
+        </div>
+
+        <div class="filter-row" id="filterRow">
+          <button class="dur-pill" data-dur="short"  type="button">0–5s</button>
+          <button class="dur-pill" data-dur="medium" type="button">5–30s</button>
+          <button class="dur-pill" data-dur="long"   type="button">30s–2m</button>
+          <button class="dur-pill" data-dur="xlong"  type="button">2m+</button>
+        </div>
+
+        <div class="tl-head">
+          <span></span><div class="th" data-sort="name">Sound</div><div class="th">Waveform</div><div class="th">Time</div><span></span>
+        </div>
+        <div id="list"></div>
+        <div class="pager" id="pager"></div>
+      </div>
+
+    </div>
+    </main>
+  </div>
+</div>
+
+<!-- ━━━ SHARE MODAL ━━━ -->
+<div class="mo-ov" id="moShare" onclick="if(event.target===this)closeMo('moShare')">
+  <div class="mo-box">
+    <button class="mo-x" onclick="closeMo('moShare')" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+    <h3>Share sound</h3>
+    <div class="mo-tname" id="shareN">—</div>
+    <div class="share-link-row"><div class="share-url" id="shareU"></div><button class="share-copy" id="shareCopyBtn" onclick="sfxCopyLink()">Copy</button></div>
+    <div class="share-socials">
+      <button class="share-soc" type="button" onclick="USFX.openUpgrade('download')">Add commercial receipt</button>
+      <button class="share-soc" type="button" onclick="USFX.openUpgrade('plugin')">Send to editor</button>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━ TRIM MODAL ━━━ -->
+<div class="mo-ov" id="moTrim" onclick="if(event.target===this)sfxCloseTrim()">
+  <div class="mo-box mo-box-wide">
+    <button class="mo-x" onclick="sfxCloseTrim()" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+    <h3>Trim &amp; Download</h3>
+    <div class="mo-tname" id="trimN">—</div>
+    <div class="trim-wave" id="trimWave">
+      <canvas id="trimCanvas"></canvas>
+      <div class="trim-dim trim-dim-l" id="trimDimL"></div>
+      <div class="trim-dim trim-dim-r" id="trimDimR"></div>
+      <div class="trim-hl" id="trimHL" tabindex="0" aria-label="Start"></div>
+      <div class="trim-hl" id="trimHR" tabindex="0" aria-label="End"></div>
+      <div class="trim-load" id="trimLoad">Loading audio…</div>
+    </div>
+    <div class="trim-times"><span><b id="trimSt">0:00.00</b> start</span><span><b id="trimDr">0:00.00</b> duration</span><span><b id="trimEn">0:00.00</b> end</span></div>
+    <div class="trim-row">
+      <button class="mo-btn mo-btn-ghost" id="trimPvBtn" disabled onclick="sfxTrimPreview()"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg><span id="trimPvLbl">Preview</span></button>
+      <button class="mo-btn mo-btn-ac" id="trimDlBtn" disabled onclick="sfxTrimDownload()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h14M10 3v10m0 0l-4-4m4 4l4-4"/></svg><span id="trimDlLbl">Trim &amp; Download</span></button>
+    </div>
+    <p class="trim-hint">Drag the handles to set start and end points.</p>
+  </div>
+</div>
+
+<!-- ━━━ DOWNLOAD MODAL ━━━ -->
+<div class="mo-ov" id="moDl" onclick="if(event.target===this)closeMo('moDl')">
+  <div class="mo-box">
+    <button class="mo-x" onclick="closeMo('moDl')" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+    <h3>Download</h3>
+    <div class="mo-tname" id="dlN">—</div>
+    <div class="dl-upsell"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><span id="dlUpsellText">Free includes 1 MP3 export/day. Pro unlocks unlimited downloads + WAV.</span> <a href="pricing.html">Upgrade →</a></div>
+    <button class="mo-btn mo-btn-ac" id="dlDoBtn" onclick="sfxExecDl()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h14M10 3v10m0 0l-4-4m4 4l4-4"/></svg><span id="dlDoLbl">Download MP3</span></button>
+    <button class="mo-btn mo-btn-outline" onclick="closeMo('moDl');openSfxTrim(_dlUrl,_dlName)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="16" x2="16" y2="4"/><polyline points="12 4 16 4 16 8"/><line x1="4" y1="10" x2="10" y2="10"/><line x1="4" y1="13" x2="7" y2="13"/></svg>Trim &amp; Download</button>
+    <p class="dl-footer">Royalty-free · CC0 · Free for commercial use</p>
+  </div>
+</div>
+
+<!-- ━━━ ADD-TO-PLAYLIST MODAL ━━━ -->
+<div class="mo-ov" id="moAddPL" onclick="if(event.target===this)closeMo('moAddPL')">
+  <div class="mo-box">
+    <button class="mo-x" onclick="closeMo('moAddPL')" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+    <h3>Add to playlist</h3>
+    <div class="mo-tname" id="addPLName">—</div>
+    <div class="addpl-list" id="addPLList"></div>
+    <button class="mo-btn mo-btn-outline" onclick="newPlaylistFromAdd()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>New playlist</button>
+  </div>
+</div>
+
+<script src="assets/js/app.js?v=55"></script>
+<script src="assets/js/shell.js?v=6"></script>
+<script src="assets/js/smart-search.js?v=54"></script>
+<script src="assets/js/store.js?v=54"></script>
+<script src="assets/js/modal.js?v=54"></script>
+<!-- ━━━ HUM / AI SOUND SEARCH ━━━ -->
+<div class="hm-ov" id="humModal" onclick="if(event.target===this)HUM.close()">
+  <div class="hm-box">
+    <button class="hm-x" onclick="HUM.close()" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+    <div class="hm-tabs">
+      <button class="hm-tab active" id="hmTabHum" onclick="HUM.switchTab('hum')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3M9 22h6"/></svg>Hum</button>
+      <button class="hm-tab" id="hmTabText" onclick="HUM.switchTab('text')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Describe</button>
+    </div>
+    <div class="hm-content" id="hmContent"></div>
+  </div>
+</div>
+
+<script src="assets/js/sounds.js?v=55"></script>
+</body>
+</html>

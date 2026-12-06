@@ -1,0 +1,25 @@
+name = "saas-remake"
+pages_build_output_dir = "public"
+compatibility_date = "2024-09-23"
+
+[vars]
+RESEND_FROM_EMAIL = "Unstunted Teams <team@unstunted.net>"
+# PIXABAY_API_KEY should be set as a secret, not committed here:
+#   wrangler secret put PIXABAY_API_KEY
+
+[[d1_databases]]
+binding = "DB"
+database_name = "saas-d1"
+database_id = "d224c99e-0a59-4e22-9705-ba4b4ae34ead"
+
+[[r2_buckets]]
+binding = "DRIVE"
+bucket_name = "drives"
+
+[[r2_buckets]]
+binding = "AUDIO_BUCKET"
+bucket_name = "unstunted-sfx-flat"
+
+[[r2_buckets]]
+binding = "PAGES_BUCKET"
+bucket_name = "unstuntedsfx-pages"

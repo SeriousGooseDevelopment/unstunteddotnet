@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Home · Unstunted</title>
+<meta name="description" content="Unstunted — the workspace for video editors. Find sounds, auto-clip footage, manage projects, and ship faster with AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unstuntedsfx.net" crossorigin>
+<link rel="preconnect" href="https://cdn.unstuntedsfx.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  .hero-row{display:grid;gap:18px;align-items:start}
+  .hero-copy{max-width:620px}
+  .hero-copy h1{letter-spacing:-.045em}
+  .qa-inline{display:grid;grid-template-columns:minmax(220px,320px);gap:0;border:1px solid var(--border-2);border-radius:16px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow-xs)}
+  .qa-pill{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid var(--border-2);border-radius:12px;
+    background:var(--surface);cursor:pointer;text-decoration:none;transition:box-shadow .13s,transform .13s,border-color .13s}
+  .qa-inline .qa-pill{border:0;border-radius:0;min-height:62px;position:relative}
+  .qa-inline .qa-pill+.qa-pill:before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:1px;background:var(--border)}
+  .qa-pill:hover{box-shadow:none;transform:none;background:var(--surface-2);border-color:transparent}
+  .qa-pill .qi{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--primary-tint,#eef3ff);color:var(--primary,#2f6bff)}
+  .qa-pill .qi svg{width:16px;height:16px}
+  .qa-pill .qt{min-width:0;flex:1}
+  .qa-pill b{display:block;font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qa-pill small{display:block;font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qa-pill .qc{flex:none;color:var(--text-4);width:16px;height:16px}
+  @media (max-width:640px){.qa-inline{width:100%;grid-template-columns:1fr}.qa-inline .qa-pill:before{display:none!important}}
+
+  #homeTeam.card-pad{padding:14px 20px}
+  #homeTeam .card-head{margin-bottom:8px}
+  #homeTeam .card-head h2{font-size:14px}
+  .ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:center}
+  .ov-col{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;row-gap:0}
+  .ov-col .ov-lbl{font-size:11.5px;color:var(--text-3);display:block;width:100%}
+  .ov-col .ov-val{font-size:19px;font-weight:700;letter-spacing:-.03em;color:var(--text);display:flex;align-items:baseline;gap:6px}
+  .ov-delta{font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:2px}
+  .ov-delta.up{color:#16a34a}.ov-delta.down{color:var(--red,#dc2626)}.ov-delta.flat{color:var(--text-3)}
+  .ov-col .ov-sub{font-size:11.5px;color:var(--text-3)}
+  .ov-spark{display:none}
+  .ov-col .bar{width:100%;margin-top:4px}
+  .ov-foot{display:flex;justify-content:flex-end;margin-top:8px}
+  @media (max-width:860px){.ov-grid{grid-template-columns:1fr 1fr;row-gap:14px}}
+
+  .grid-uneven{display:grid;grid-template-columns:1fr;gap:20px;align-items:stretch}
+  @media (max-width:980px){.grid-uneven{grid-template-columns:1fr}}
+
+  body[data-page="home"]{--home-ink:#101d25;--home-muted:#6d7f98;--home-blue:#3470f7;--home-line:rgba(75,96,140,.11);background:#f1f4fc}
+  body[data-page="home"] .workspace{background:linear-gradient(125deg,#f5f7fd 0%,#edf1fb 100%)}
+  body[data-page="home"] .sidebar{background:#fbfcff;border-right-color:rgba(75,96,140,.1);padding:22px 18px 18px}
+  body[data-page="home"] .brand{gap:14px;margin:0 0 28px;padding:4px 8px 8px}
+  body[data-page="home"] .brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#4484ff,#2259e7);color:#fff;box-shadow:0 9px 20px rgba(44,103,234,.25)}
+  body[data-page="home"] .brand-mark svg{width:25px;height:25px}
+  body[data-page="home"] .brand b{font-size:20px;color:#13212a}
+  body[data-page="home"] .nav{gap:5px}
+  body[data-page="home"] .nav-item{padding:12px 13px;border-radius:13px;font-size:14px;font-weight:600;color:#3f4c66}
+  body[data-page="home"] .nav-item svg{width:21px;height:21px}
+  body[data-page="home"] .nav-item.active{background:#e7edff;color:#3470f7}
+  body[data-page="home"] .nav-sub .nav-item{padding-left:44px;font-size:13.5px}
+  body[data-page="home"] .topbar.home-topbar{height:76px;padding:0 30px;background:rgba(244,247,255,.72);border:0;backdrop-filter:none;display:grid;grid-template-columns:minmax(140px,1fr) auto minmax(190px,1fr);gap:18px}
+  .home-crumb{display:flex;align-items:center;gap:12px;color:#34445f;font-size:14px;font-weight:650;white-space:nowrap}
+  .home-crumb i{font-style:normal;color:#a3afc2;font-weight:400}
+  .home-crumb b{color:#91a0b7;font-weight:500}
+  .home-tabs{height:52px;display:flex;align-items:center;gap:3px;padding:5px;border:1px solid rgba(255,255,255,.86);border-radius:999px;background:rgba(255,255,255,.75);box-shadow:0 3px 12px rgba(39,61,109,.08),inset 0 1px 2px #fff;white-space:nowrap}
+  .home-tabs a{height:42px;padding:0 22px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#35445e;font-size:14px;font-weight:600;transition:background .15s,color .15s}
+  .home-tabs a:hover{background:#eef2fc}
+  .home-tabs a.active{color:#fff;background:linear-gradient(120deg,#4382fa,#245be7);box-shadow:0 3px 7px rgba(49,100,235,.24)}
+  .home-topbar-actions{justify-self:end;gap:6px;margin:0;padding:5px 7px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 3px 12px rgba(39,61,109,.07),inset 0 1px 2px #fff}
+  .home-topbar-actions .icon-btn{width:38px;height:38px;border-radius:50%;color:#384760}
+  .home-topbar-actions .btn-new{height:40px;padding:0 18px;border-radius:999px;background:linear-gradient(120deg,#4382fa,#245be7);font-size:14px;box-shadow:0 5px 12px rgba(49,100,235,.24)}
+  body[data-page="home"] .canvas.home-canvas{grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:22px;padding:0 30px 60px;align-items:start}
+  .home-hero{text-align:center;padding:clamp(75px,11vh,190px) 30px 42px;display:flex;flex-direction:column;align-items:center;color:var(--home-ink)}
+  .home-eyebrow{margin:0 0 12px;color:#7184a0;font-size:11px;letter-spacing:.16em;font-weight:750}
+  .home-hero h1{max-width:1300px;color:#111f27;font-size:clamp(48px,3.5vw,100px);line-height:1.04;letter-spacing:-.055em;font-weight:750}
+  .home-title-break{display:none}
+  .home-hero-sub{max-width:840px;margin:22px 0 0;color:#71819b;font-size:clamp(16px,1.25vw,22px);line-height:1.6}
+  .home-search{width:min(100%,1260px);min-height:68px;margin-top:34px;padding:7px 8px 7px 22px;display:flex;align-items:center;gap:13px;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 14px 35px rgba(48,65,111,.09),inset 0 1px 1px #fff}
+  .home-search-icon{width:21px;height:21px;flex:none;color:#93a2bb}
+  .home-search input{height:48px;min-width:80px;flex:1;border:0;outline:0;background:transparent;color:#2c3d59;font-size:15px}
+  .home-search input::placeholder{color:#718196;opacity:1}
+  .home-hum{height:48px;padding:0 17px;display:flex;align-items:center;gap:9px;white-space:nowrap;border:1px solid #e4e8f0;border-radius:999px;background:#fff;color:#33445e;font-size:14px;font-weight:550}
+  .home-hum svg{width:18px;height:18px;color:#718196}
+  .home-search-submit{height:52px;min-width:116px;padding:0 24px;border-radius:999px;background:linear-gradient(120deg,#4382fa,#245be7);color:#fff;font-size:15px;font-weight:700;box-shadow:0 6px 14px rgba(49,100,235,.24)}
+  .home-suggestions{width:min(100%,1180px);margin:17px auto 0;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+  .home-suggestions button{min-height:36px;padding:0 15px;border:1px solid rgba(69,88,128,.12);border-radius:999px;background:rgba(255,255,255,.56);color:#40516d;font-size:13px;white-space:nowrap;transition:background .15s,border-color .15s}
+  .home-suggestions button:hover{background:#fff;border-color:#c8d5f3}
+  .home-main,.home-rail{gap:18px}
+  .home-picks-card,.home-playlists-card{padding:0 0 12px;border:1px solid rgba(76,98,143,.1);border-radius:18px;background:#fff;box-shadow:0 5px 20px rgba(37,55,99,.045)}
+  .home-library-toolbar{min-height:66px;padding:0 18px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--home-line)}
+  .home-library-tabs,.home-library-actions{display:flex;align-items:center;gap:5px}
+  .home-library-tabs button{position:relative;min-height:62px;padding:0 12px;color:#72829b;font-size:13px;font-weight:550;white-space:nowrap}
+  .home-library-tabs button.active{color:#172633;font-weight:700}
+  .home-library-tabs button.active:after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#3470f7}
+  .home-library-actions{gap:9px;color:#42516c;font-size:12px}
+  .home-filter{display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .home-sort{padding-left:11px;border-left:1px solid var(--home-line);white-space:nowrap}
+  .home-sort select{max-width:76px;border:0;background:transparent;color:#35445e;font-size:12px;font-weight:600;outline:0}
+  .home-view-btn{width:33px;height:34px;display:grid;place-items:center;border-radius:9px;color:#8a98ad}
+  .home-view-btn svg{width:17px;height:17px}
+  .home-view-btn.active{color:#326cf1;background:#eaf0ff}
+  .home-snd-columns{display:none}
+  .home-sound-list{padding:0 10px}
+  .home-sound-list .snd-row{display:grid;grid-template-columns:50px minmax(0,1fr) 94px;gap:10px;padding:12px 9px;min-height:76px;border-radius:12px}
+  .home-sound-list .snd-row+.snd-row{border-top:1px solid rgba(75,96,140,.08)}
+  .home-sound-list .snd-thumb{width:48px;height:48px;border-radius:11px}
+  .home-sound-list .snd-info b{font-size:14px}
+  .home-sound-list .snd-info small{font-size:12px}
+  .home-sound-list .snd-acts{display:flex;justify-content:flex-end;gap:7px;opacity:1}
+  .home-sound-list .snd-act{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;color:#65748b}
+  .home-sound-list .snd-act svg{width:17px;height:17px}
+  .home-sound-list.is-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+  .home-sound-list.is-grid .snd-row{grid-template-columns:42px minmax(0,1fr) 64px;gap:9px;border:1px solid var(--home-line);padding:12px;min-height:78px}
+  .home-sound-list.is-grid .snd-row+.snd-row{border-top:1px solid var(--home-line)}
+  .home-sound-list.is-grid .snd-thumb{width:40px;height:40px}
+  .home-sound-list.is-grid .snd-acts{grid-column:3}
+  .home-see-all{margin:8px 20px 0;display:flex;justify-content:space-between;align-items:center;color:#3470f7;font-size:13px;font-weight:650}
+  .home-feature-card{min-height:420px;padding:30px 26px 24px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid rgba(255,255,255,.45);border-radius:22px;background:linear-gradient(145deg,#527af1,#3159e7);box-shadow:0 15px 32px rgba(43,78,193,.2);color:#fff;overflow:hidden;position:relative}
+  .home-feature-card:after{content:"";position:absolute;width:280px;height:280px;right:-115px;top:-120px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.05),0 0 0 58px rgba(255,255,255,.035)}
+  .home-feature-kicker{position:relative;z-index:1;color:rgba(255,255,255,.72);font-size:10px;font-weight:750;letter-spacing:.13em}
+  .home-feature-card h2{position:relative;z-index:1;margin-top:19px;color:#fff;font-size:clamp(27px,2vw,42px);line-height:1.08;letter-spacing:-.04em}
+  .home-feature-card p{position:relative;z-index:1;max-width:330px;margin-top:14px;color:rgba(255,255,255,.8);font-size:14px;line-height:1.7}
+  .home-feature-actions{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:32px}
+  .home-feature-actions a{min-height:44px;padding:0 18px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:650;white-space:nowrap}
+  .home-feature-actions a:first-child{background:#fff;color:#2858dd;border-color:#fff}
+  .home-playlists-card{padding:18px}
+  .home-playlists-card .card-head{margin-bottom:8px}
+  .home-playlists-card .pl-mini-foot{display:none}
+  .home-plan-card{margin-top:0}
+  body[data-page="home"] .user-card{background:rgba(255,255,255,.8);border-color:rgba(76,98,143,.12)}
+  @media(max-width:1180px){body[data-page="home"] .canvas.home-canvas{grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);padding-left:22px;padding-right:22px}.home-library-toolbar{padding-left:12px;padding-right:10px}.home-library-tabs{gap:0}.home-library-tabs button{padding:0 8px}.home-library-actions{gap:4px}}
+  @media(max-width:960px){body[data-page="home"] .topbar.home-topbar{grid-template-columns:minmax(80px,1fr) auto minmax(150px,1fr);padding:0 18px;gap:8px}.home-crumb{font-size:12px}.home-tabs a{padding:0 14px;font-size:13px}.home-topbar-actions{gap:0}.home-topbar-actions .icon-btn{width:34px}.home-topbar-actions .btn-new{padding:0 13px}.home-hero{padding-top:85px}.home-hero h1{font-size:clamp(46px,5.4vw,64px)}body[data-page="home"] .canvas.home-canvas{grid-template-columns:minmax(0,1fr);padding:0 20px 45px}.home-rail{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.home-feature-card{min-height:300px;grid-row:span 2}}
+  @media(max-width:680px){.home-sound-list.is-grid{grid-template-columns:1fr;padding:8px}.home-sound-list.is-grid .snd-row{grid-template-columns:42px minmax(0,1fr) 64px}body[data-page="home"] .topbar.home-topbar{height:108px;grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:44px 48px;padding:5px 12px;gap:3px 8px}.topbar.home-topbar .menu-btn{grid-column:1;grid-row:1;display:grid}.home-crumb{grid-column:2;grid-row:1}.home-tabs{grid-column:1/-1;grid-row:2;justify-self:center;width:min(100%,440px);height:46px;padding:3px}.home-tabs a{height:40px;min-width:44px;flex:1;padding:0 7px;font-size:12px}.home-topbar-actions{grid-column:3;grid-row:1;padding:2px}.home-topbar-actions .icon-btn{width:40px;height:40px}.home-topbar-actions .icon-btn:nth-child(3){display:none}.home-topbar-actions .btn-new{height:40px;min-width:44px;padding:0 12px;font-size:12px}.home-topbar-actions .btn-new .caret{display:none}.home-hero{padding:54px 15px 32px}.home-eyebrow{margin-bottom:9px}.home-hero h1{font-size:clamp(38px,9vw,52px)}.home-hero-sub{margin-top:14px;font-size:15px}.home-search{min-height:58px;margin-top:25px;padding:5px 6px 5px 15px;gap:8px}.home-search-icon{width:18px;height:18px}.home-search input{font-size:12px}.home-hum{height:42px;padding:0 11px;font-size:11px}.home-hum svg{width:15px;height:15px}.home-search-submit{height:44px;min-width:auto;padding:0 15px;font-size:12px}.home-suggestions{gap:6px;margin-top:12px}.home-suggestions button{min-height:36px;padding:0 10px;font-size:12px}.home-library-toolbar{align-items:flex-start;flex-direction:column;padding:0 12px 10px;gap:4px}.home-library-tabs{width:100%;overflow:auto}.home-library-tabs button{min-height:51px;padding:0 9px;font-size:12px}.home-library-actions{width:100%;justify-content:flex-end}.home-sound-list{padding:0 5px}.home-sound-list .snd-row{grid-template-columns:42px minmax(0,1fr) 72px;gap:7px;padding:10px 7px;min-height:65px}.home-sound-list .snd-thumb{width:40px;height:40px}.home-sound-list .snd-acts{grid-column:3}.home-sound-list .snd-info b{font-size:12px}.home-sound-list .snd-info small{font-size:10px}.home-sound-list .snd-act{width:36px;height:36px}.home-feature-card{min-height:265px;padding:23px 20px}.home-feature-card h2{font-size:28px}.home-feature-actions{padding-top:24px}.home-feature-actions a{min-height:44px;padding:0 13px;font-size:12px}.home-rail{grid-template-columns:1fr}.home-feature-card{grid-row:auto}.home-playlists-card,.home-plan-card{display:none}body[data-page="home"] .canvas.home-canvas{padding:0 12px 40px}}
+
+
+  .top-snd-hd{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:0 4px 10px;font-size:12px;font-weight:600;color:var(--text-3);border-bottom:1px solid var(--border)}
+  .top-snd-hd span:nth-child(2),.top-snd-hd span:nth-child(3){text-align:right}
+  .top-snd-list{display:flex;flex-direction:column}
+
+  .pl-mini-list{display:flex;flex-direction:column}
+  .pl-mini-row{display:flex;align-items:center;gap:11px;padding:8px 2px;text-decoration:none;border-radius:10px}
+  .pl-mini-row:hover{background:var(--surface-2)}
+  .pl-mini-row .pl-mini-art{width:38px;height:38px;border-radius:9px;flex:none;overflow:hidden}
+  .pl-mini-row .pl-mini-art img,.pl-mini-row .pl-mini-art .pl-cover-grad,.pl-mini-row .pl-mini-art .pl-mosaic{width:100%;height:100%}
+  .pl-mini-info b{display:block;font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+  .pl-mini-info small{font-size:11.5px;color:var(--text-3)}
+  .pl-mini-foot{margin-top:6px;display:block;font-size:12.5px;font-weight:600;color:var(--primary);text-decoration:none}
+
+
+</style>
+</head>
+<body data-page="home">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="home-hero">
+      <p class="home-eyebrow">SOUND LIBRARY</p>
+      <h1>Find the perfect sound<br class="home-title-break"> for every edit.</h1>
+      <p class="home-hero-sub">Search a world of sound effects and music. Preview, save, and shape the sound of your next video.</p>
+      <form class="home-search" id="homeSearchForm">
+        <svg class="home-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+        <label class="sr-only" for="homeSearchInput">Search sounds and music</label>
+        <input id="homeSearchInput" type="search" placeholder="Try “short metal latch, close-up, no reverb”">
+        <a class="home-hum" href="sounds.html?hum=1"><span>Hum Search</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6"/></svg></a>
+        <button class="home-search-submit" type="submit">Search</button>
+      </form>
+      <div class="home-suggestions" aria-label="Popular searches">
+        <button type="button" data-home-query="cinematic riser">cinematic riser</button>
+        <button type="button" data-home-query="rain on a tent">rain on a tent</button>
+        <button type="button" data-home-query="lofi study beat">lofi study beat</button>
+        <button type="button" data-home-query="camera shutter">camera shutter</button>
+        <button type="button" data-home-query="uplifting corporate">uplifting corporate</button>
+        <button type="button" data-home-query="8-bit jump">8-bit jump</button>
+      </div>
+    </section>
+
+    <div class="canvas home-canvas">
+      <main class="main home-main">
+        <section class="card card-pad reveal r2" id="homeTeam" style="display:none">
+          <div class="card-head"><h2 style="font-size:16px">Team overview</h2></div>
+          <div class="ov-grid">
+            <div class="ov-col"><span class="ov-lbl">Active projects</span><div class="ov-val" id="htActive">—</div><div class="ov-delta" id="htActiveDelta"></div><svg class="ov-spark" id="htActiveSpark" width="100" height="26"></svg></div>
+            <div class="ov-col"><span class="ov-lbl">In review</span><div class="ov-val" id="htReview">—</div><div class="ov-delta" id="htReviewDelta"></div><svg class="ov-spark" id="htReviewSpark" width="100" height="26"></svg></div>
+            <div class="ov-col"><span class="ov-lbl">Approved</span><div class="ov-val" id="htApproved">—</div><div class="ov-delta" id="htApprovedDelta"></div><svg class="ov-spark" id="htApprovedSpark" width="100" height="26"></svg></div>
+          </div>
+          <div class="ov-foot"><a class="link" href="analytics.html">View analytics</a></div>
+        </section>
+        <section class="card home-picks-card reveal r3">
+          <div class="home-library-toolbar">
+            <div class="home-library-tabs" role="tablist" aria-label="Sound lists">
+              <button class="active" type="button" role="tab" aria-selected="true" data-home-tab="sample">Sample picks</button>
+              <button type="button" role="tab" aria-selected="false" data-home-tab="trending">Trending</button>
+              <button type="button" role="tab" aria-selected="false" data-home-tab="recent">Recent</button>
+              <button type="button" role="tab" aria-selected="false" data-home-tab="saved">Saved</button>
+            </div>
+            <div class="home-library-actions">
+              <a href="sounds.html" class="home-filter">☷ <span>Filters</span> <span aria-hidden="true">⌄</span></a>
+              <label class="home-sort">Sort: <select id="homeSort"><option value="popular">Popular</option><option value="name">Name</option></select></label>
+              <button class="home-view-btn active" type="button" aria-label="List view" aria-pressed="true" id="homeListView"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="4" width="14" height="2" rx="1"/><rect x="3" y="9" width="14" height="2" rx="1"/><rect x="3" y="14" width="14" height="2" rx="1"/></svg></button>
+              <button class="home-view-btn" type="button" aria-label="Grid view" aria-pressed="false" id="homeGridView"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg></button>
+            </div>
+          </div>
+          <div class="home-snd-columns"><span>Sound</span><span>Waveform</span><span>Duration</span><span>Actions</span></div>
+          <div class="snd-list home-sound-list" id="topSndList"></div>
+          <a class="home-see-all" href="sounds.html">See all sound effects <span aria-hidden="true">→</span></a>
+        </section>
+      </main>
+
+      <aside class="rail home-rail">
+        <section class="home-feature-card reveal r3">
+          <span class="home-feature-kicker">MADE FOR YOUR NEXT CUT</span>
+          <h2>Shape the sound<br>of your story.</h2>
+          <p>Find a sound for every moment, then save your favorites into a playlist.</p>
+          <div class="home-feature-actions"><a href="sounds.html">Browse sounds</a><a href="stock.html">Photo and video</a></div>
+        </section>
+        <section class="card card-pad reveal r4 home-playlists-card">
+          <div class="card-head"><h3>Your playlists</h3><a href="playlists.html" class="link">View all</a></div>
+          <div class="pl-mini-list" id="railPlaylists"><div style="padding:6px 2px;color:var(--text-3);font-size:13px">Loading…</div></div>
+        </section>
+        <section class="card pro-card reveal r4 home-plan-card">
+          <svg class="pro-wave" viewBox="0 0 190 150" fill="none" aria-hidden="true"><defs><linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d5cf5"/></linearGradient></defs><path d="M-10 120 Q30 90 70 110 T150 100 T230 118 V160 H-10Z" fill="url(#pw)" opacity=".22"/><path d="M-10 132 Q30 104 70 122 T150 112 T230 130 V160 H-10Z" fill="url(#pw)" opacity=".33"/><path d="M-10 144 Q30 118 70 134 T150 126 T230 142 V160 H-10Z" fill="url(#pw)" opacity=".5"/></svg>
+          <div class="pro-top"><b id="homePlanName">Unstunted</b><span class="badge badge-gray" id="homePlanBadge">—</span></div><p id="homePlanDesc">Explore plans for your editing workflow.</p><a class="btn btn-outline btn-block" id="homePlanBtn" href="pricing.html">View plans</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/app.js?v=55"></script>
+<script src="assets/js/store.js?v=54"></script>
+<script src="assets/js/shell.js?v=6"></script>
+<script src="assets/js/auth.js?v=1"></script>
+<script src="assets/js/team.js?v=1"></script>
+<script>
+(function(){
+  var esc=(window.USFX&&window.USFX.esc)||function(s){return String(s==null?'':s);};
+  function when(ts){ var s=(Date.now()-ts)/1000; if(s<60)return'just now'; if(s<3600)return Math.floor(s/60)+'m ago'; if(s<86400)return Math.floor(s/3600)+'h ago'; if(s<604800)return Math.floor(s/86400)+'d ago'; return new Date(ts).toLocaleDateString(); }
+  function set(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; }
+
+  /* ---------- top sound effects (real recently-played, else catalog sample) ---------- */
+  var FALLBACK_SOUNDS=[
+    {file:'Shipboard_Railgun_155790.mp3',name:'Shipboard Railgun',cat:'Weapons'},
+    {file:'003_Rain_On_Driveway_575465.mp3',name:'Rain on Driveway',cat:'Weather'},
+    {file:'00570_Distant_Camp_Fire_1_63233.mp3',name:'Distant Camp Fire',cat:'Objects'},
+    {file:'00132_Kroki_W_Szpilkach_2_51629.mp3',name:'Footsteps Heels',cat:'Foley'},
+    {file:'00043_Nakrecanie_Zegara_2_50504.mp3',name:'Winding Clock',cat:'Objects'}
+  ];
+  function readPlayed(){ try{ var a=JSON.parse(localStorage.getItem('usfx_played')||'[]'); return Array.isArray(a)?a:[]; }catch(_){ return []; } }
+  var homeTab='sample';
+  function renderTopSounds(){
+    var U=window.USFX, list=document.getElementById('topSndList');
+    var played=readPlayed();
+    var samples=FALLBACK_SOUNDS.map(function(s){ return {url:U.soundURL(s.file),name:s.name,cat:s.cat}; });
+    var items=homeTab==='recent'
+      ? played.slice(0,5).map(function(p){ return {url:p.url,name:p.name,cat:p.cat}; })
+      : (homeTab==='saved' ? samples.filter(function(it){return U.favs&&U.favs.has(it.url);}) : samples);
+    if(homeTab==='trending') items=items.slice().reverse();
+    var sort=document.getElementById('homeSort');
+    if(sort&&sort.value==='name') items=items.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
+    items=items.slice(0,5);
+    if(!items.length){
+      list.innerHTML='<div class="empty-sm" style="padding:28px 16px;text-align:center;color:var(--home-muted)">'+(homeTab==='recent'?'Play a sound and it will show up here.':'Save a sound as a favorite and it will show up here.')+'</div>';
+      return;
+    }
+    list.innerHTML=items.map(function(it){
+      var on=U.favs&&U.favs.has(it.url);
+      var thumb=U.coverFor?U.coverFor(it.cat,96):'';
+      return '<div class="snd-row" data-url="'+esc(it.url)+'" data-name="'+esc(it.name)+'" data-cat="'+esc(it.cat)+'">'+
+        '<span class="snd-thumb" style="background-image:url(\''+esc(thumb)+'\')"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>'+
+        '<span class="snd-info"><b>'+esc(it.name)+'</b><small>'+esc(it.cat)+'</small></span>'+
+        '<span class="snd-acts">'+
+          '<button class="snd-act fav'+(on?' faved':'')+'" data-act="fav" aria-pressed="'+(on?'true':'false')+'" aria-label="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-9.3-8.4C1.2 8.9 2.5 5.5 6 5.5c2 0 3.2 1.3 4 2.5.8-1.2 2-2.5 4-2.5 3.5 0 4.8 3.4 3.3 6.1C19 15.7 12 20 12 20z"/></svg></button>'+
+          '<button class="snd-act dl" aria-label="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg></button>'+
+        '</span>'+
+      '</div>';
+    }).join('');
+  }
+
+  var searchForm=document.getElementById('homeSearchForm'), searchInput=document.getElementById('homeSearchInput');
+  if(searchForm) searchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=searchInput&&searchInput.value.trim();
+    location.href='sounds.html'+(q?'?q='+encodeURIComponent(q):'');
+  });
+  document.querySelectorAll('[data-home-query]').forEach(function(btn){btn.addEventListener('click',function(){
+    if(searchInput) searchInput.value=btn.getAttribute('data-home-query')||'';
+    if(searchForm) searchForm.requestSubmit();
+  });});
+  document.querySelectorAll('[data-home-tab]').forEach(function(btn){btn.addEventListener('click',function(){
+    homeTab=btn.getAttribute('data-home-tab')||'sample';
+    document.querySelectorAll('[data-home-tab]').forEach(function(tab){var selected=tab===btn;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',selected?'true':'false');});
+    renderTopSounds();
+  });});
+  var homeSort=document.getElementById('homeSort');
+  if(homeSort) homeSort.addEventListener('change',renderTopSounds);
+  var listView=document.getElementById('homeListView'), gridView=document.getElementById('homeGridView'), soundList=document.getElementById('topSndList');
+  function setHomeView(grid){
+    if(!soundList)return;
+    soundList.classList.toggle('is-grid',grid);
+    if(listView){listView.classList.toggle('active',!grid);listView.setAttribute('aria-pressed',String(!grid));}
+    if(gridView){gridView.classList.toggle('active',grid);gridView.setAttribute('aria-pressed',String(grid));}
+  }
+  if(listView)listView.addEventListener('click',function(){setHomeView(false);});
+  if(gridView)gridView.addEventListener('click',function(){setHomeView(true);});
+
+  /* ---------- team overview ---------- */
+  function sparkPath(vals,w,h){
+    var max=Math.max.apply(Math,vals.concat([1]));
+    var step=w/Math.max(1,vals.length-1);
+    return vals.map(function(v,i){ var x=i*step, y=h-(v/max)*(h-4)-2; return (i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1); }).join(' ');
+  }
+  function renderSpark(svgId,vals,color){
+    var svg=document.getElementById(svgId); if(!svg) return;
+    var w=100,h=26;
+    var d=sparkPath(vals,w,h);
+    svg.innerHTML='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function deltaHtml(pct){
+    if(!pct) return '<span class="ov-delta flat">— vs last 7 days</span>';
+    var up=pct>0, arrow=up?'<path d="M6 14 12 8l6 6"/>':'<path d="M6 10 12 16l6-6"/>';
+    return '<span class="ov-delta '+(up?'up':'down')+'"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+arrow+'</svg>'+Math.abs(pct)+'% vs last 7 days</span>';
+  }
+
+  function fillTeam(me){
+    if(!me.hasTeamAccess || !me.activeTeam || !window.USFXTeam) return;
+    var sec=document.getElementById('homeTeam'); if(!sec) return;
+    window.USFXTeam.teamFetch('/api/teams/current').then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||j.error) return;
+      sec.style.display='';
+      var by=(j.projects&&j.projects.byStatus)||{}, trend=(j.projects&&j.projects.trend)||{}, dp=(j.projects&&j.projects.deltaPct)||{};
+      set('htActive',by.active||0); set('htReview',by.in_review||0); set('htApproved',by.approved||0);
+      document.getElementById('htActiveDelta').innerHTML=deltaHtml(dp.active||0);
+      document.getElementById('htReviewDelta').innerHTML=deltaHtml(dp.in_review||0);
+      document.getElementById('htApprovedDelta').innerHTML=deltaHtml(dp.approved||0);
+      renderSpark('htActiveSpark',trend.active||[0,0,0,0,0,0,0],'#2f6bff');
+      renderSpark('htReviewSpark',trend.in_review||[0,0,0,0,0,0,0],'#7c3aed');
+      renderSpark('htApprovedSpark',trend.approved||[0,0,0,0,0,0,0],'#16a34a');
+      window.USFXTeam.teamFetch('/api/team/projects').then(function(r2){return r2.ok?r2.json():null;}).then(function(j2){
+        if(j2 && j2.projects) renderTeamProjects(j2.projects.slice().sort(function(a,b){return b.updatedAt-a.updatedAt;}), j.members);
+      }).catch(function(){});
+    }).catch(function(){});
+  }
+
+  /* ---------- your playlists ---------- */
+  function renderPlaylists(playlists){
+    var U=window.USFX, el=document.getElementById('railPlaylists');
+    if(!playlists || !playlists.length){ el.innerHTML='<div class="empty-sm" style="padding:20px 8px"><span class="ei"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 12h12M4 18h8"/><circle cx="19" cy="16" r="3"/><path d="M19 16V8l2 1"/></svg></span><b>No playlists yet</b><p>Save sounds into a playlist to reuse them across projects.</p></div>'; return; }
+    el.innerHTML=playlists.slice(0,4).map(function(p){
+      var art=U&&U.playlistArt?U.playlistArt(p):'';
+      return '<a class="pl-mini-row" href="playlists.html">'+
+        '<span class="pl-mini-art">'+art+'</span>'+
+        '<span class="pl-mini-info"><b>'+esc(p.name)+'</b><small>'+(p.count||0)+' tracks · Updated '+when(p.updatedAt)+'</small></span>'+
+      '</a>';
+    }).join('');
+  }
+
+  function run(){
+    var A=window.USFXAuth; if(!A) return;
+    A.ready.then(function(user){
+      var hr=new Date().getHours(), tod=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+      var name=user?String(user.displayName||(user.email||'').split('@')[0]||'').split(' ')[0]:'';
+      set('homeGreeting',(name?tod+', '+name:tod));
+      renderTopSounds();
+      renderPlaylists(window.USFX && window.USFX.store ? window.USFX.store.list() : []);
+      if(!user) return;
+      A.authFetch('/api/me').then(function(r){ return r.ok?r.json():null; }).then(function(me){ if(me) fillTeam(me); }).catch(function(){});
+    });
+  }
+  if(window.USFXAuth) run();
+  else { var iv=setInterval(function(){ if(window.USFXAuth){ clearInterval(iv); run(); } },80); setTimeout(function(){ clearInterval(iv); },5000); }
+})();
+</script>
+</body>
+</html>

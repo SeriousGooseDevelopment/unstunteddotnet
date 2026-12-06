@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Sound Packs · Unstunted</title>
+<meta name="description" content="Curated sound packs — hand-assembled collections for common edit moments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/ui.css?v=3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='white'/%3E%3Cpath d='M13.8 3.5A12.7 12.7 0 0 0 13.8 28.5' fill='none' stroke='%232f6bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.2 3.5A12.7 12.7 0 0 1 18.2 28.5' fill='none' stroke='%2322c3e6' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='9' y='12.7' width='2' height='6.6' rx='1' fill='%232f6bff'/%3E%3Crect x='12' y='10.3' width='2' height='11.4' rx='1' fill='%232f7fef'/%3E%3Crect x='15' y='8.3' width='2' height='15.4' rx='1' fill='%232f9bef'/%3E%3Crect x='18' y='10.7' width='2' height='10.6' rx='1' fill='%2327b0ea'/%3E%3Crect x='21' y='12.3' width='2' height='7.4' rx='1' fill='%2322c3e6'/%3E%3C/svg%3E">
+<style>
+  .pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pack{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);
+    box-shadow:var(--shadow-xs);cursor:pointer;transition:box-shadow .15s var(--ease),transform .12s}
+  .pack:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .pack-img{position:relative;aspect-ratio:16/10;background:var(--surface-3)}
+  .pack-img img{width:100%;height:100%;object-fit:cover}
+  .pack-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,23,42,.72))}
+  .pack-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;z-index:1}
+  .pack-cap .pk-cat{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+  .pack-cap h3{color:#fff;font-size:17px;margin-top:3px}
+  .pack-cap .pk-meta{font-size:12.5px;opacity:.85;margin-top:2px;display:flex;align-items:center;gap:8px}
+  .pack-play{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;
+    background:rgba(255,255,255,.92);color:var(--primary);display:grid;place-items:center;box-shadow:var(--shadow);z-index:1;
+    opacity:0;transform:scale(.85);transition:all .18s var(--ease)}
+  .pack:hover .pack-play{opacity:1;transform:none}
+  .pack-play svg{width:16px;height:16px}
+  @media (max-width:1080px){.pack-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.pack-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="packs">
+<div class="app">
+  <aside class="sidebar" id="side"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div class="canvas wide">
+      <main class="main">
+
+        <div class="page-head reveal r1">
+          <div><h1>Sound Packs</h1><p class="sub">Hand-assembled collections for the moments you edit most.</p></div>
+          <div class="actions">
+            <button class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create a pack</button>
+          </div>
+        </div>
+
+        <div class="filter-bar reveal r2" data-chips>
+          <button class="chip active">All packs</button>
+          <button class="chip">Cinematic</button>
+          <button class="chip">Vlog</button>
+          <button class="chip">Trailer</button>
+          <button class="chip">Podcast</button>
+          <button class="chip">Gaming</button>
+          <label class="filter-search" style="max-width:280px;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search packs…"></label>
+        </div>
+
+        <div class="pack-grid reveal r3">
+          <div class="pack"><div class="pack-img"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=560&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><span class="pack-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="pack-cap"><div class="pk-cat">Cinematic</div><h3>Cinematic Impacts</h3><div class="pk-meta">32 sounds · 4.9 ★</div></div></div>
+          <div class="pack"><div class="pack-img"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=560&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><span class="pack-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="pack-cap"><div class="pk-cat">Vlog</div><h3>Urban Footsteps</h3><div class="pk-meta">24 sounds · 4.8 ★</div></div></div>
+          <div class="pack"><div class="pack-img"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=560&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><span class="pack-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="pack-cap"><div class="pk-cat">Ambience</div><h3>Weather &amp; Nature</h3><div class="pk-meta">28 sounds · 4.9 ★</div></div></div>
+          <div class="pack"><div class="pack-img"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=560&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><span class="pack-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="pack-cap"><div class="pk-cat">Sci-Fi</div><h3>Sci-Fi Essentials</h3><div class="pk-meta">26 sounds · 4.7 ★</div></div></div>
+          <div class="pack"><div class="pack-img"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=560&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><span class="pack-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="pack-cap"><div class="pk-cat">Nature</div><h3>Forest Textures</h3><div class="pk-meta">30 sounds · 5.0 ★</div></div></div>
+          <div class="pack"><div class="pack-img"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=560&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><span class="pack-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="pack-cap"><div class="pk-cat">Gaming</div><h3>Retro UI &amp; Blips</h3><div class="pk-meta">44 sounds · 4.8 ★</div></div></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+<script src="assets/js/shell.js?v=6"></script>
+</body>
+</html>
